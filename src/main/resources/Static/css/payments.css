@@ -1,0 +1,1598 @@
+/* ============================================================
+   PAYMENTS PAGE
+   ============================================================ */
+
+
+/* ============================================================
+   SUMMARY
+   ============================================================ */
+
+.payment-summary-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.payment-summary-card {
+
+    min-height: 88px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.payment-summary-mark {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #eef2ff;
+
+    color: #111827;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+.payment-summary-mark.paid-mark {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.payment-summary-mark.pending-mark {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.payment-summary-mark.collected-mark {
+
+    background: #f3f4f6;
+
+    color: #111827;
+
+    font-size: 18px;
+
+}
+
+
+.payment-summary-card > div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.payment-summary-card span {
+
+    font-size: 11px;
+
+    color: #6b7280;
+
+}
+
+
+.payment-summary-card strong {
+
+    font-size: 23px;
+
+    color: #111827;
+
+}
+
+
+/* ============================================================
+   TOOLBAR
+   ============================================================ */
+
+.payment-toolbar {
+
+    margin-bottom: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.payment-toolbar-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.payment-toolbar-title strong {
+
+    font-size: 16px;
+
+    color: #111827;
+
+}
+
+
+.payment-toolbar-title span {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+}
+
+
+.payment-refresh-btn {
+
+    height: 38px;
+
+    padding: 0 13px;
+
+    background: white;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    color: #111827;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.payment-refresh-btn:hover {
+
+    background: #f9fafb;
+
+}
+
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+
+.payment-table-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+.payment-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.payment-table {
+
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+}
+
+
+.payment-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.payment-table th {
+
+    padding: 13px 15px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+    letter-spacing: 0.8px;
+
+}
+
+
+.payment-table td {
+
+    padding: 13px 15px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 11px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+}
+
+
+.payment-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.payment-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+/* ============================================================
+   RENTAL CELL
+   ============================================================ */
+
+.payment-rental-cell {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.payment-rental-cell strong {
+
+    font-size: 11px;
+
+    color: #111827;
+
+}
+
+
+.payment-rental-cell span {
+
+    font-size: 8px;
+
+    color: #9ca3af;
+
+}
+
+
+/* ============================================================
+   CUSTOMER
+   ============================================================ */
+
+.payment-customer-cell {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+}
+
+
+.payment-customer-avatar {
+
+    width: 35px;
+
+    height: 35px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eef2ff;
+
+    color: #111827;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.payment-customer-name {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #111827;
+
+}
+
+
+/* ============================================================
+   VEHICLE
+   ============================================================ */
+
+.payment-vehicle-cell {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.payment-vehicle-cell strong {
+
+    font-size: 11px;
+
+    color: #111827;
+
+}
+
+
+/* ============================================================
+   AMOUNT
+   ============================================================ */
+
+.payment-amount-cell {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+}
+
+
+/* ============================================================
+   METHOD
+   ============================================================ */
+
+.payment-method-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 58px;
+
+    padding: 7px 10px;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe3ef;
+
+    border-radius: 7px;
+
+    color: #111827;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+}
+
+
+/* ============================================================
+   STATUS
+   ============================================================ */
+
+.payment-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 70px;
+
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+}
+
+
+.payment-status.paid {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.payment-status.pending {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.payment-status.rejected {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+
+.payment-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.payment-action-btn {
+
+    min-height: 34px;
+
+    padding: 0 11px;
+
+    border-radius: 7px;
+
+    background: white;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.payment-edit-btn {
+
+    border: 1px solid #cbd5e1;
+
+    color: #334155;
+
+}
+
+
+.payment-edit-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.payment-delete-btn {
+
+    border: 1px solid #fecaca;
+
+    color: #dc2626;
+
+}
+
+
+.payment-delete-btn:hover {
+
+    background: #fef2f2;
+
+}
+
+
+.payment-approve-btn {
+
+    border: 1px solid #bbf7d0;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.payment-approve-btn:hover {
+
+    background: #d1fae5;
+
+}
+
+
+.payment-reject-btn {
+
+    border: 1px solid #fed7aa;
+
+    background: #fff7ed;
+
+    color: #b45309;
+
+}
+
+
+.payment-reject-btn:hover {
+
+    background: #ffedd5;
+
+}
+
+
+/* ============================================================
+   TABLE MESSAGE
+   ============================================================ */
+
+.payment-table-message {
+
+    padding: 13px 15px;
+
+    color: #9ca3af;
+
+    font-size: 10px;
+
+    border-top: 1px solid #f1f5f9;
+
+}
+
+
+/* ============================================================
+   MODAL OVERLAY
+   ============================================================ */
+
+.payment-modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(
+        15,
+        23,
+        42,
+        0.48
+    );
+
+    z-index: 1000;
+
+}
+
+
+.payment-modal-overlay.active {
+
+    display: flex;
+
+}
+
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+.payment-modal {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    max-height:
+        calc(100vh - 40px);
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(
+            15,
+            23,
+            42,
+            0.18
+        );
+
+}
+
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.payment-modal-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    padding: 23px 24px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+.payment-modal-label {
+
+    margin-bottom: 6px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.9px;
+
+    color: #64748b;
+
+}
+
+
+.payment-modal-header h2 {
+
+    margin-bottom: 5px;
+
+    font-size: 21px;
+
+    color: #111827;
+
+}
+
+
+.payment-modal-header p {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+.payment-modal-close {
+
+    width: 36px;
+
+    height: 36px;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 9px;
+
+    background: white;
+
+    color: #475569;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+}
+
+
+.payment-modal-close:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* ============================================================
+   FORM
+   ============================================================ */
+
+.payment-form {
+
+    padding: 20px 24px 0;
+
+}
+
+
+.payment-form-group {
+
+    margin-bottom: 16px;
+
+}
+
+
+.payment-form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+}
+
+
+.payment-form-group small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+.payment-form-group input,
+.payment-form-group select {
+
+    width: 100%;
+
+    height: 42px;
+
+    padding: 0 13px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #1e293b;
+
+    font-size: 12px;
+
+    outline: none;
+
+}
+
+
+.payment-form-group input:focus,
+.payment-form-group select:focus {
+
+    border-color: #94a3b8;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            148,
+            163,
+            184,
+            0.15
+        );
+
+}
+
+
+/* ============================================================
+   PAYMENT MODE
+   ============================================================ */
+
+.payment-mode-wrapper {
+
+    margin-bottom: 17px;
+
+}
+
+
+.payment-mode-wrapper > label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+}
+
+
+.payment-mode-buttons {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+
+.payment-mode-choice {
+
+    flex: 1;
+
+}
+
+
+.payment-mode-choice input {
+
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+.payment-mode-choice span {
+
+    height: 39px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.payment-mode-choice input:checked + span {
+
+    background: #f1f5f9;
+
+    border-color: #94a3b8;
+
+    color: #111827;
+
+}
+
+
+/* ============================================================
+   SINGLE PAYMENT BALANCE
+   ============================================================ */
+
+.single-payment-balance {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 9px;
+
+    margin-bottom: 17px;
+
+}
+
+
+.single-payment-balance > div {
+
+    padding: 10px 11px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 8px;
+
+}
+
+
+.single-payment-balance span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+}
+
+
+.single-payment-balance strong {
+
+    font-size: 12px;
+
+    color: #111827;
+
+}
+
+
+.single-balance-positive {
+
+    color: #047857 !important;
+
+}
+
+
+.single-balance-complete {
+
+    color: #2563eb !important;
+
+}
+
+
+/* ============================================================
+   SINGLE FORM GRID
+   ============================================================ */
+
+.payment-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 0 17px;
+
+}
+
+
+/* ============================================================
+   SPLIT PAYMENT
+   ============================================================ */
+
+.split-payment-panel {
+
+    display: none;
+
+    margin-bottom: 17px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+}
+
+
+.split-payment-panel.active {
+
+    display: block;
+
+}
+
+
+.split-payment-heading {
+
+    margin-bottom: 13px;
+
+}
+
+
+.split-payment-heading h3 {
+
+    margin-bottom: 4px;
+
+    font-size: 13px;
+
+    color: #111827;
+
+}
+
+
+.split-payment-heading p {
+
+    font-size: 9px;
+
+    color: #94a3b8;
+
+}
+
+
+/* ============================================================
+   SPLIT BALANCE
+   ============================================================ */
+
+.split-balance {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 9px;
+
+    margin-bottom: 13px;
+
+}
+
+
+.split-balance > div {
+
+    padding: 10px 11px;
+
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 8px;
+
+}
+
+
+.split-balance span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 9px;
+
+    color: #94a3b8;
+
+}
+
+
+.split-balance strong {
+
+    font-size: 12px;
+
+    color: #111827;
+
+}
+
+
+.split-balance-remaining strong {
+
+    color: #047857;
+
+}
+
+
+/* ============================================================
+   SPLIT ROW
+   ============================================================ */
+
+.split-payment-rows {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.split-payment-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 36px;
+
+    gap: 8px;
+
+}
+
+
+.split-payment-row select,
+.split-payment-row input {
+
+    width: 100%;
+
+    height: 40px;
+
+    padding: 0 11px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #1e293b;
+
+    font-size: 11px;
+
+    outline: none;
+
+}
+
+
+.remove-split-payment {
+
+    width: 36px;
+
+    height: 40px;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #dc2626;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+}
+
+
+.remove-split-payment:hover {
+
+    background: #fef2f2;
+
+}
+
+
+/* ============================================================
+   ADD SPLIT
+   ============================================================ */
+
+.add-split-payment {
+
+    min-height: 36px;
+
+    margin-top: 10px;
+
+    padding: 0 12px;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #475569;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.add-split-payment:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* ============================================================
+   SPLIT TOTAL
+   ============================================================ */
+
+.split-total-summary {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    margin-top: 13px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+.split-total-summary > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.split-total-summary span {
+
+    font-size: 9px;
+
+    color: #94a3b8;
+
+}
+
+
+.split-total-summary strong {
+
+    font-size: 12px;
+
+    color: #111827;
+
+}
+
+
+.split-positive {
+
+    color: #047857 !important;
+
+}
+
+
+.split-complete {
+
+    color: #2563eb !important;
+
+}
+
+
+.split-over {
+
+    color: #dc2626 !important;
+
+}
+
+
+/* ============================================================
+   SPLIT DATE / STATUS
+   ============================================================ */
+
+.split-extra-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 0 17px;
+
+    margin-top: 14px;
+
+}
+
+
+/* ============================================================
+   NOTE
+   ============================================================ */
+
+.payment-note {
+
+    margin:
+        0 24px 20px;
+
+    padding:
+        12px 14px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+
+    color: #64748b;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.payment-modal-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    padding:
+        17px 24px 20px;
+
+    border-top: 1px solid #e5e7eb;
+
+}
+
+
+.payment-cancel-btn,
+.payment-save-btn {
+
+    min-height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.payment-cancel-btn {
+
+    border: 1px solid #cbd5e1;
+
+    background: white;
+
+    color: #475569;
+
+}
+
+
+.payment-cancel-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.payment-save-btn {
+
+    border: none;
+
+    background: #111827;
+
+    color: white;
+
+}
+
+
+.payment-save-btn:hover {
+
+    background: #1f2937;
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1100px) {
+
+    .payment-summary-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .payment-summary-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .payment-page-content {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .single-payment-balance,
+    .split-balance {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .payment-form-grid,
+    .split-extra-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .payment-page-content {
+
+        padding:
+            22px 16px;
+
+    }
+
+
+    .payment-page-header {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .payment-toolbar {
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+
+    .split-payment-row {
+
+        grid-template-columns: 1fr;
+
+        padding: 10px;
+
+        border: 1px solid #e2e8f0;
+
+        border-radius: 8px;
+
+        background: white;
+
+    }
+
+
+    .remove-split-payment {
+
+        width: 100%;
+
+    }
+
+
+    .split-total-summary {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+
+    .payment-modal-header {
+
+        padding:
+            20px 18px 18px;
+
+    }
+
+
+    .payment-form {
+
+        padding:
+            18px 18px 0;
+
+    }
+
+
+    .payment-note {
+
+        margin:
+            0 18px 18px;
+
+    }
+
+
+    .payment-modal-footer {
+
+        padding:
+            15px 18px 18px;
+
+    }
+
+}

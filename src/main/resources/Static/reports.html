@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Reports | MOTORA Vehicles
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="css/reports.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/admin-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                VR
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Customers
+
+            </a>
+
+
+            <a
+                href="vehicles.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Vehicles
+
+            </a>
+
+
+            <a
+                href="rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Rentals
+
+            </a>
+
+
+            <a
+                href="payments.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="maintenance.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Maintenance
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌖
+                </span>
+
+                Branch
+
+            </a>
+
+
+            <a
+                href="reports.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="index.html"
+                class="logout-btn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false"
+            >
+
+                ☰
+
+            </button>
+
+
+            <div class="topbar-search">
+
+                <span>
+                    ⌕
+                </span>
+
+
+                <input
+                    type="text"
+                    id="report-search"
+                    placeholder="Search report data..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <section class="page-content">
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Dashboard / Reports
+                    </p>
+
+
+                    <h1>
+                        Reports
+                    </h1>
+
+
+                    <p>
+                        Overview of customers, vehicles, rentals, payments and maintenance.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-action"
+                    id="refresh-reports-btn"
+                    type="button"
+                >
+
+                    ↻ Refresh Reports
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 OVERVIEW CARDS
+            ================================================== -->
+
+            <div class="report-summary-grid">
+
+
+                <div class="report-summary-card">
+
+
+                    <div class="report-summary-mark">
+                        CUST
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Customers
+                        </span>
+
+
+                        <strong
+                            id="report-customers"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="report-summary-card">
+
+
+                    <div class="report-summary-mark">
+                        FLEET
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Vehicles
+                        </span>
+
+
+                        <strong
+                            id="report-vehicles"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="report-summary-card">
+
+
+                    <div
+                        class="
+                            report-summary-mark
+                            active-mark
+                        "
+                    >
+                        LIVE
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Active Rentals
+                        </span>
+
+
+                        <strong
+                            id="report-active-rentals"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="report-summary-card">
+
+
+                    <div
+                        class="
+                            report-summary-mark
+                            paid-mark
+                        "
+                    >
+                        PAID
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Amount Collected
+                        </span>
+
+
+                        <strong
+                            id="report-collected"
+                        >
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SECONDARY METRICS
+            ================================================== -->
+
+            <div class="report-metrics-grid">
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Available Vehicles
+                    </span>
+
+
+                    <strong
+                        id="report-available"
+                    >
+                        0
+                    </strong>
+
+
+                </div>
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Rented Vehicles
+                    </span>
+
+
+                    <strong
+                        id="report-rented"
+                    >
+                        0
+                    </strong>
+
+
+                </div>
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Vehicles in Maintenance
+                    </span>
+
+
+                    <strong
+                        id="report-maintenance-vehicles"
+                    >
+                        0
+                    </strong>
+
+
+                </div>
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Total Rentals
+                    </span>
+
+
+                    <strong
+                        id="report-rentals"
+                    >
+                        0
+                    </strong>
+
+
+                </div>
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Pending Payments
+                    </span>
+
+
+                    <strong
+                        id="report-pending-payments"
+                    >
+                        0
+                    </strong>
+
+
+                </div>
+
+
+                <div class="report-metric-card">
+
+
+                    <span>
+                        Maintenance Cost
+                    </span>
+
+
+                    <strong
+                        id="report-maintenance-cost"
+                    >
+                        ₹0
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 RENTAL REPORT
+            ================================================== -->
+
+            <div class="report-section">
+
+
+                <div class="report-section-header">
+
+
+                    <div>
+
+                        <h2>
+                            Rental Report
+                        </h2>
+
+
+                        <p>
+                            Rental transactions currently stored in the system.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="report-table-card">
+
+
+                    <div class="report-table-wrapper">
+
+
+                        <table class="report-table">
+
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        RENTAL
+                                    </th>
+
+                                    <th>
+                                        CUSTOMER
+                                    </th>
+
+                                    <th>
+                                        VEHICLE
+                                    </th>
+
+                                    <th>
+                                        RENTAL DATE
+                                    </th>
+
+                                    <th>
+                                        RETURN DATE
+                                    </th>
+
+                                    <th>
+                                        TOTAL
+                                    </th>
+
+                                    <th>
+                                        STATUS
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="report-rental-body"
+                            >
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="report-loading-row"
+                                    >
+                                        Loading...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 PAYMENT + MAINTENANCE
+            ================================================== -->
+
+            <div class="report-two-column">
+
+
+                <!-- PAYMENT -->
+
+                <div class="report-section">
+
+
+                    <div class="report-section-header">
+
+
+                        <div>
+
+                            <h2>
+                                Payment Summary
+                            </h2>
+
+
+                            <p>
+                                Recorded payment transactions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-table-card">
+
+
+                        <div class="report-table-wrapper">
+
+
+                            <table
+                                class="
+                                    report-table
+                                    compact-report-table
+                                "
+                            >
+
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            CUSTOMER
+                                        </th>
+
+                                        <th>
+                                            AMOUNT
+                                        </th>
+
+                                        <th>
+                                            METHOD
+                                        </th>
+
+                                        <th>
+                                            STATUS
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody
+                                    id="report-payment-body"
+                                >
+
+                                    <tr>
+
+                                        <td
+                                            colspan="4"
+                                            class="report-loading-row"
+                                        >
+                                            Loading...
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+
+                            </table>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- MAINTENANCE -->
+
+                <div class="report-section">
+
+
+                    <div class="report-section-header">
+
+
+                        <div>
+
+                            <h2>
+                                Maintenance Summary
+                            </h2>
+
+
+                            <p>
+                                Vehicle service and maintenance costs.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-table-card">
+
+
+                        <div class="report-table-wrapper">
+
+
+                            <table
+                                class="
+                                    report-table
+                                    compact-report-table
+                                "
+                            >
+
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            VEHICLE
+                                        </th>
+
+                                        <th>
+                                            DATE
+                                        </th>
+
+                                        <th>
+                                            COST
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody
+                                    id="report-maintenance-body"
+                                >
+
+                                    <tr>
+
+                                        <td
+                                            colspan="3"
+                                            class="report-loading-row"
+                                        >
+                                            Loading...
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+
+                            </table>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<script
+    src="js/sidebar.js"
+></script>
+
+
+<script
+    src="js/reports.js"
+></script>
+
+
+</body>
+
+</html>

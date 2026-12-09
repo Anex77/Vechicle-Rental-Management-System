@@ -1,0 +1,238 @@
+:root {
+    --motora-primary: #244b3b;
+    --motora-deep: #163528;
+    --motora-forest: #103d2c;
+    --motora-sage: #a8b9a0;
+    --motora-soft-sage: #dce5d8;
+    --motora-ivory: #f3f0e7;
+    --motora-card: #fcfbf7;
+    --motora-border: #dedcd1;
+    --motora-text: #202923;
+    --motora-muted: #737c75;
+}
+
+body,
+.dashboard-container,
+.main-content {
+    background: var(--motora-ivory);
+    color: var(--motora-text);
+}
+
+.sidebar {
+    background: var(--motora-deep);
+}
+
+.sidebar-logo {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-logo-box {
+    background: var(--motora-soft-sage);
+    color: var(--motora-forest);
+}
+
+.sidebar-logo h2 {
+    color: #ffffff;
+}
+
+.sidebar-logo span,
+.project-version span {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.nav-title {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.nav-item:hover {
+    background: rgba(168, 185, 160, 0.14);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: var(--motora-soft-sage);
+    color: var(--motora-forest);
+}
+
+.logout-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.topbar {
+    background: var(--motora-card);
+    border-color: var(--motora-border);
+}
+
+.topbar-title,
+.topbar-search,
+.topbar-search input,
+.page-content,
+.page-heading,
+.page-title,
+.section-title {
+    color: var(--motora-text);
+}
+
+.topbar-search input {
+    border-color: var(--motora-border);
+    background: #ffffff;
+}
+
+.page-content {
+    background: transparent;
+}
+
+.page-content h1,
+.page-content h2,
+.page-content h3,
+.section-heading,
+.page-heading h1,
+.page-heading h2 {
+    color: var(--motora-deep);
+}
+
+.stat-card,
+.summary-card,
+.content-card,
+.table-card,
+.table-container,
+.table-wrapper,
+.modal-content {
+    border-color: var(--motora-border);
+    background: var(--motora-card);
+    box-shadow: 0 10px 24px rgba(22, 53, 40, 0.045);
+}
+
+.stat-card span,
+.stat-label,
+.subheading,
+.muted,
+.text-muted {
+    color: var(--motora-muted);
+}
+
+table {
+    background: var(--motora-card);
+}
+
+thead,
+thead tr,
+table thead tr {
+    background: var(--motora-soft-sage);
+}
+
+th {
+    color: var(--motora-deep);
+}
+
+td,
+th {
+    border-color: var(--motora-border);
+}
+
+input,
+select,
+textarea {
+    border-color: var(--motora-border);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--motora-primary);
+    outline: 3px solid rgba(36, 75, 59, 0.12);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button[type="submit"],
+.primary-button,
+.primary-btn,
+.btn-primary,
+.add-btn,
+.add-button,
+.save-btn,
+.save-button,
+.submit-btn,
+.search-button {
+    border-color: var(--motora-primary);
+    background: var(--motora-primary);
+    color: #ffffff;
+    transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+button[type="submit"]:hover,
+.primary-button:hover,
+.primary-btn:hover,
+.btn-primary:hover,
+.add-btn:hover,
+.add-button:hover,
+.save-btn:hover,
+.save-button:hover,
+.submit-btn:hover,
+.search-button:hover {
+    background: var(--motora-forest);
+    box-shadow: 0 8px 18px rgba(16, 61, 44, 0.14);
+    transform: translateY(-1px);
+}
+
+.status-badge,
+.badge {
+    border-radius: 999px;
+}
+
+.photo-placeholder,
+.vehicle-photo-placeholder,
+.vehicle-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--motora-ivory), var(--motora-soft-sage));
+    color: var(--motora-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .topbar {
+        background: var(--motora-card);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button[type="submit"],
+    .primary-button,
+    .primary-btn,
+    .btn-primary,
+    .add-btn,
+    .add-button,
+    .save-btn,
+    .save-button,
+    .submit-btn,
+    .search-button {
+        transition: none;
+    }
+
+    button[type="submit"]:hover,
+    .primary-button:hover,
+    .primary-btn:hover,
+    .btn-primary:hover,
+    .add-btn:hover,
+    .add-button:hover,
+    .save-btn:hover,
+    .save-button:hover,
+    .submit-btn:hover,
+    .search-button:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Payments | MOTORA Vehicles
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/payments.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/admin-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         SAME STRUCTURE AS RENTALS PAGE
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                VR
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Customers
+
+            </a>
+
+
+            <a
+                href="vehicles.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Vehicles
+
+            </a>
+
+
+            <a
+                href="rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Rentals
+
+            </a>
+
+
+            <a
+                href="payments.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Maintenance
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌖
+                </span>
+
+                Branch
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="index.html"
+                class="logout-btn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+             SAME STRUCTURE AS RENTALS PAGE
+             ================================================= -->
+
+        <header class="topbar">
+
+
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-search">
+
+                <span>
+                    ⌕
+                </span>
+
+
+                <input
+                    type="text"
+                    id="payment-search"
+                    placeholder="Search payments..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE CONTENT
+             ================================================= -->
+
+        <section class="page-content">
+
+
+            <!-- =================================================
+                 PAGE HEADING
+                 ================================================= -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Dashboard / Payments
+                    </p>
+
+
+                    <h1>
+                        Payments
+                    </h1>
+
+
+                    <p>
+                        Manage rental payment transactions and payment status.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-action"
+                    id="addPaymentBtn"
+                    type="button"
+                >
+                    + Record Payment
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SUMMARY
+                 ================================================= -->
+
+            <div class="payment-summary-grid">
+
+
+                <!-- TOTAL PAYMENTS -->
+
+                <div class="payment-summary-card">
+
+
+                    <div class="payment-summary-mark">
+                        ALL
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Payments
+                        </span>
+
+
+                        <strong id="totalPayments">
+                            0
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PAID -->
+
+                <div class="payment-summary-card">
+
+
+                    <div
+                        class="payment-summary-mark
+                               paid-mark"
+                    >
+                        PAID
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Paid
+                        </span>
+
+
+                        <strong id="paidPayments">
+                            0
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PENDING -->
+
+                <div class="payment-summary-card">
+
+
+                    <div
+                        class="payment-summary-mark
+                               pending-mark"
+                    >
+                        WAIT
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Pending
+                        </span>
+
+
+                        <strong id="pendingPayments">
+                            0
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- TOTAL COLLECTED -->
+
+                <div class="payment-summary-card">
+
+
+                    <div
+                        class="payment-summary-mark
+                               collected-mark"
+                    >
+                        ₹
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Collected
+                        </span>
+
+
+                        <strong id="totalCollected">
+                            ₹0
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TOOLBAR
+                 ================================================= -->
+
+            <div class="payment-toolbar">
+
+
+                <div class="payment-toolbar-title">
+
+                    <strong>
+                        Payment Records
+                    </strong>
+
+                    <span>
+                        Current payment transactions linked to rentals
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="payment-refresh-btn"
+                    id="refreshPaymentsBtn"
+                    type="button"
+                >
+
+                    ↻
+                    Refresh
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT TABLE
+                 ================================================= -->
+
+            <div class="payment-table-card">
+
+
+                <div class="payment-table-wrapper">
+
+
+                    <table class="payment-table">
+
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                RENTAL
+                            </th>
+
+                            <th>
+                                CUSTOMER
+                            </th>
+
+                            <th>
+                                VEHICLE
+                            </th>
+
+                            <th>
+                                PAYMENT DATE
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                METHOD
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                ACTIONS
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody id="paymentsTableBody">
+
+                        </tbody>
+
+
+                    </table>
+
+
+                    <div
+                        class="payment-table-message"
+                        id="tableMessage"
+                    >
+                        Loading payments...
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     PAYMENT MODAL
+     ========================================================= -->
+
+<div
+    class="payment-modal-overlay"
+    id="paymentModal"
+>
+
+
+    <div class="payment-modal">
+
+
+        <!-- =================================================
+             MODAL HEADER
+             ================================================= -->
+
+        <div class="payment-modal-header">
+
+
+            <div>
+
+                <p class="payment-modal-label">
+                    PAYMENT
+                </p>
+
+
+                <h2 id="modalTitle">
+                    Record Payment
+                </h2>
+
+
+                <p>
+                    Record a payment against a rental.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="payment-modal-close"
+                id="closePaymentModal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FORM
+             ================================================= -->
+
+        <form
+            id="paymentForm"
+            class="payment-form"
+            autocomplete="off"
+            novalidate
+        >
+
+
+            <!-- =================================================
+                 PAYMENT MODE
+                 ================================================= -->
+
+            <div
+                class="payment-mode-wrapper"
+                id="paymentModeSection"
+            >
+
+                <label>
+                    Payment Mode
+                </label>
+
+
+                <div class="payment-mode-buttons">
+
+
+                    <label class="payment-mode-choice">
+
+
+                        <input
+                            type="radio"
+                            name="paymentMode"
+                            value="single"
+                            checked
+                        >
+
+
+                        <span>
+                            Single Payment
+                        </span>
+
+
+                    </label>
+
+
+
+                    <label class="payment-mode-choice">
+
+
+                        <input
+                            type="radio"
+                            name="paymentMode"
+                            value="split"
+                        >
+
+
+                        <span>
+                            Split Payment
+                        </span>
+
+
+                    </label>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RENTAL
+                 ================================================= -->
+
+            <div class="payment-form-group">
+
+
+                <label for="rentalSelect">
+                    Rental
+                </label>
+
+
+                <select
+                    id="rentalSelect"
+                >
+
+                    <option value="">
+                        Select rental
+                    </option>
+
+                </select>
+
+
+                <small>
+                    Only rentals with an outstanding balance are available for new payments.
+                </small>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SINGLE PAYMENT
+                 ================================================= -->
+
+            <div id="singlePaymentSection">
+
+
+                <!-- BALANCE -->
+
+                <div class="single-payment-balance">
+
+
+                    <div>
+
+                        <span>
+                            Rental Total
+                        </span>
+
+
+                        <strong
+                            id="singleRentalTotal"
+                        >
+                            ₹0.00
+                        </strong>
+
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Already Paid
+                        </span>
+
+
+                        <strong
+                            id="singleAlreadyPaid"
+                        >
+                            ₹0.00
+                        </strong>
+
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Remaining
+                        </span>
+
+
+                        <strong
+                            id="singleRemainingAmount"
+                            class="single-balance-positive"
+                        >
+                            ₹0.00
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FIELDS -->
+
+                <div class="payment-form-grid">
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="paymentAmount">
+                            Payment Amount
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="paymentAmount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="paymentDate">
+                            Payment Date
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="paymentDate"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="paymentMethod">
+                            Payment Method
+                        </label>
+
+
+                        <select
+                            id="paymentMethod"
+                        >
+
+                            <option value="">
+                                Select method
+                            </option>
+
+                            <option value="Cash">
+                                Cash
+                            </option>
+
+                            <option value="Card">
+                                Card
+                            </option>
+
+                            <option value="UPI">
+                                UPI
+                            </option>
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="paymentStatus">
+                            Payment Status
+                        </label>
+
+
+                        <select
+                            id="paymentStatus"
+                        >
+
+                            <option value="Paid">
+                                Paid
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SPLIT PAYMENT
+                 ================================================= -->
+
+            <div
+                class="split-payment-panel"
+                id="splitPaymentSection"
+            >
+
+
+                <div class="split-payment-heading">
+
+
+                    <h3>
+                        Split Payment
+                    </h3>
+
+
+                    <p>
+                        Divide a payment between different payment methods.
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- BALANCE -->
+
+                <div class="split-balance">
+
+
+                    <div>
+
+                        <span>
+                            Rental Total
+                        </span>
+
+                        <strong id="splitRentalTotal">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Already Paid
+                        </span>
+
+                        <strong id="splitAlreadyPaid">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="split-balance-remaining">
+
+                        <span>
+                            Remaining
+                        </span>
+
+                        <strong id="splitRemainingAmount">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SPLIT ROWS -->
+
+                <div
+                    class="split-payment-rows"
+                    id="splitRows"
+                >
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="add-split-payment"
+                    id="addSplitRowBtn"
+                >
+                    + Add Payment Method
+                </button>
+
+
+
+                <!-- SPLIT TOTAL -->
+
+                <div class="split-total-summary">
+
+
+                    <div>
+
+                        <span>
+                            Entered Total
+                        </span>
+
+
+                        <strong id="splitEnteredTotal">
+                            ₹0.00
+                        </strong>
+
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Balance After Payment
+                        </span>
+
+
+                        <strong
+                            id="splitBalanceAfter"
+                            class="split-positive"
+                        >
+                            ₹0.00
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SPLIT DATE/STATUS -->
+
+                <div class="split-extra-grid">
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="splitPaymentDate">
+                            Payment Date
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="splitPaymentDate"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="payment-form-group">
+
+
+                        <label for="splitPaymentStatus">
+                            Payment Status
+                        </label>
+
+
+                        <select
+                            id="splitPaymentStatus"
+                        >
+
+                            <option value="Paid">
+                                Paid
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NOTE
+                 ================================================= -->
+
+            <div class="payment-note">
+
+                A rental may have multiple payment records.
+                This allows a customer to pay in installments
+                or use different payment methods for the same rental.
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FOOTER
+                 ================================================= -->
+
+            <div class="payment-modal-footer">
+
+
+                <button
+                    type="button"
+                    class="payment-cancel-btn"
+                    id="cancelPaymentBtn"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="payment-save-btn"
+                >
+
+                    <span id="savePaymentText">
+                        Save Payment
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script src="js/sidebar.js"></script>
+
+<script src="js/payments.js?v=6"></script>
+
+
+</body>
+
+</html>

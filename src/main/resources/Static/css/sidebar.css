@@ -1,0 +1,349 @@
+/* =========================================================
+   VEHICLE RENTAL MANAGEMENT SYSTEM
+   SIDEBAR RESPONSIVE STYLES
+========================================================= */
+
+
+/* =========================================================
+   DESKTOP SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    width: 250px;
+
+    height: 100vh;
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    background: #111827;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 1000;
+
+    transform: translateX(0);
+
+    transition: transform 0.25s ease;
+
+}
+
+
+/* =========================================================
+   DESKTOP MAIN CONTENT
+========================================================= */
+
+.main-content {
+
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.mobile-menu {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #e5e7eb;
+
+    background: white;
+
+    border-radius: 8px;
+
+    font-size: 21px;
+
+    color: #111827;
+
+    cursor: pointer;
+
+    position: relative;
+
+    z-index: 2000;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    line-height: 1;
+
+}
+
+
+.mobile-menu:hover {
+
+    background: #f3f4f6;
+
+}
+
+
+/* =========================================================
+   SIDEBAR OVERLAY
+========================================================= */
+
+.sidebar-overlay {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    z-index: 900;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+
+}
+
+
+.sidebar-overlay.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 750px) {
+
+
+    /* -----------------------------------------------------
+       SIDEBAR
+    ----------------------------------------------------- */
+
+    .sidebar {
+
+        width: 250px;
+
+        height: 100vh;
+
+        position: fixed;
+
+        left: 0;
+
+        top: 0;
+
+        transform: translateX(-100%);
+
+        z-index: 1000;
+
+    }
+
+
+    .sidebar.sidebar-open {
+
+        transform: translateX(0);
+
+    }
+
+
+    /* -----------------------------------------------------
+       MAIN CONTENT
+    ----------------------------------------------------- */
+
+    .main-content {
+
+        margin-left: 0;
+
+        width: 100%;
+
+    }
+
+
+    /* -----------------------------------------------------
+       MOBILE BUTTON
+    ----------------------------------------------------- */
+
+    .mobile-menu {
+
+        display: flex;
+
+        z-index: 2000;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TOPBAR
+    ----------------------------------------------------- */
+
+    .topbar {
+
+        width: 100%;
+
+        height: 75px;
+
+        padding: 0 20px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 15px;
+
+        position: relative;
+
+        z-index: 1100;
+
+    }
+
+
+    /* -----------------------------------------------------
+       TOPBAR SEARCH
+    ----------------------------------------------------- */
+
+    .topbar-search {
+
+        display: none;
+
+    }
+
+
+    /* -----------------------------------------------------
+       PROFILE
+    ----------------------------------------------------- */
+
+    .profile-info {
+
+        display: none;
+
+    }
+
+
+    .profile-arrow {
+
+        display: none;
+
+    }
+
+
+    .topbar-right {
+
+        margin-left: auto;
+
+    }
+
+
+    /* -----------------------------------------------------
+       PAGE CONTENT
+    ----------------------------------------------------- */
+
+    .page-content {
+
+        padding: 25px 20px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       PAGE HEADING
+    ----------------------------------------------------- */
+
+    .page-heading {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    /* -----------------------------------------------------
+       DASHBOARD GRIDS
+    ----------------------------------------------------- */
+
+    .stats-grid,
+
+    .quick-actions {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .dashboard-grid,
+
+    .bottom-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+
+    .mobile-menu {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 20px;
+
+    }
+
+
+    .topbar {
+
+        padding: 0 15px;
+
+    }
+
+
+    .page-content {
+
+        padding: 20px 15px;
+
+    }
+
+
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payments | MOTORA Vehicles</title>
+
+    <link rel="stylesheet" href="css/customer-sidebar.css">
+    <link rel="stylesheet" href="css/customer-dashboard.css">
+    <link rel="stylesheet" href="css/customer-payments.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-box">M</div>
+                <div>
+                    <h2>MOTORA</h2>
+                    <span>Vehicle Rental</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-title">Main Menu</p>
+                <a href="customer-dashboard.html" class="nav-item"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a href="browse-vehicles.html" class="nav-item"><span class="nav-icon">▣</span>Browse Vehicles</a>
+                <a href="my-rentals.html" class="nav-item"><span class="nav-icon">▤</span>My Rentals</a>
+                <a href="customer-payments.html" class="nav-item active"><span class="nav-icon">₹</span>Payments</a>
+                <p class="nav-title nav-space">Account</p>
+                <a href="my-profile.html" class="nav-item"><span class="nav-icon">♙</span>My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="logout-btn" id="logoutButton"><span class="nav-icon">↪</span>Logout</button>
+                <div class="project-version">
+                    MOTORA VEHICLES<br>
+                    <span>Vehicle Rental Management System</span><br>
+                    <span>Version 1.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- =====================================================
+                 TOPBAR
+                 ===================================================== -->
+            <header class="topbar">
+                <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+                <div class="topbar-title"><span>Customer Portal</span></div>
+                <div class="customer-profile">
+                    <div class="avatar" id="customerAvatar">C</div>
+                    <div class="customer-summary">
+                        <strong id="topbarCustomerName">Customer</strong>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content customer-payments-page">
+
+                <!-- =================================================
+                     PAGE HEADER
+                     ================================================= -->
+                <header class="payments-hero">
+                    <div class="payments-hero-content">
+                        <h1>Payments</h1>
+                        <p>Track your approved payments and settle any outstanding rental balance.</p>
+                    </div>
+                </header>
+
+                <!-- =================================================
+                     SUMMARY
+                     ================================================= -->
+                <div class="payment-summary-grid" aria-label="Payment summary">
+                    <article class="payment-summary-card">
+                        <span>Total Paid</span>
+                        <strong id="totalPaid">₹0.00</strong>
+                        <small>Approved payments only</small>
+                    </article>
+                    <article class="payment-summary-card">
+                        <span>Pending Approval</span>
+                        <strong id="pendingAmount">₹0.00</strong>
+                        <small>Awaiting admin verification</small>
+                    </article>
+                    <article class="payment-summary-card outstanding">
+                        <span>Outstanding</span>
+                        <strong id="outstandingAmount">₹0.00</strong>
+                        <small>Across all rentals</small>
+                    </article>
+                </div>
+
+                <!-- =================================================
+                     FILTERS
+                     ================================================= -->
+                <div class="payment-toolbar">
+                    <h2>Your rentals &amp; payments</h2>
+                    <div class="filter-bar" role="group" aria-label="Filter payments">
+                        <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-chip" data-filter="paid" aria-pressed="false">Paid</button>
+                        <button type="button" class="filter-chip" data-filter="partially-paid" aria-pressed="false">Partially Paid</button>
+                        <button type="button" class="filter-chip" data-filter="pending" aria-pressed="false">Pending</button>
+                        <button type="button" class="filter-chip" data-filter="rejected" aria-pressed="false">Rejected</button>
+                    </div>
+                </div>
+
+                <p class="payment-error" id="paymentError" role="alert"></p>
+
+                <!-- =================================================
+                     RENTAL PAYMENT CARDS
+                     ================================================= -->
+                <div id="paymentCards" class="payment-cards">
+                    <div class="payment-empty">
+                        <span class="loader" aria-hidden="true"></span>
+                        Loading your payments…
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/customer-payments.js"></script>
+</body>
+
+</html>

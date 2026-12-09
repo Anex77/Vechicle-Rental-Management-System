@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | MOTORA Vehicles</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-theme.css">
+
+</head>
+
+
+<body>
+
+<div class="dashboard-container">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                M
+            </div>
+
+            <div>
+
+                <h2>MOTORA</h2>
+
+                <span>Vehicle Rental</span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a href="dashboard.html" class="nav-item active">
+
+                <span class="nav-icon">⌂</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="customers.html" class="nav-item">
+
+                <span class="nav-icon">♙</span>
+
+                Customers
+
+            </a>
+
+
+            <a href="vehicles.html" class="nav-item">
+
+                <span class="nav-icon">▣</span>
+
+                Vehicles
+
+            </a>
+
+
+            <a href="rentals.html" class="nav-item">
+
+                <span class="nav-icon">▤</span>
+
+                Rentals
+
+            </a>
+
+
+            <a href="payments.html" class="nav-item">
+
+                <span class="nav-icon">₹</span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a href="maintenance.html" class="nav-item">
+
+                <span class="nav-icon">⚙</span>
+
+                Maintenance
+
+            </a>
+
+
+            <a href="#" class="nav-item">
+
+                <span class="nav-icon">⌖</span>
+
+                Branch
+
+            </a>
+
+
+            <a href="reports.html" class="nav-item">
+
+                <span class="nav-icon">▥</span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <a href="index.html" class="logout-btn">
+
+                <span>↪</span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>Version 1.0</span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+
+            <div class="mobile-menu">
+                ☰
+            </div>
+
+
+            <div class="topbar-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    placeholder="Search vehicles, customers..."
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button class="notification-btn">
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>Admin</strong>
+
+                        <span>Administrator</span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ================= PAGE CONTENT ================= -->
+
+        <section class="page-content">
+
+
+            <!-- ================= PAGE HEADING ================= -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Home / Dashboard
+                    </p>
+
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+
+                    <p>
+                        Here's what's happening with your rental business today.
+                    </p>
+
+                </div>
+
+
+                <a class="primary-action" href="rentals.html">
+
+                    + New Rental
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL VEHICLES -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon vehicles-icon">
+                        V
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>
+                            Total Vehicles
+                        </span>
+
+                        <strong id="total-vehicles">
+                            0
+                        </strong>
+
+                        <small>
+                            In fleet
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- AVAILABLE VEHICLES -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon available-icon">
+                        ✓
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>
+                            Available
+                        </span>
+
+                        <strong id="available-vehicles">
+                            0
+                        </strong>
+
+                        <small>
+                            Ready for rental
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- RENTED VEHICLES -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon rented-icon">
+                        ↗
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>
+                            Currently Rented
+                        </span>
+
+                        <strong id="rented-vehicles">
+                            0
+                        </strong>
+
+                        <small>
+                            Active rentals
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- MAINTENANCE VEHICLES -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-icon maintenance-icon">
+                        ⚙
+                    </div>
+
+
+                    <div class="stat-info">
+
+                        <span>
+                            Maintenance
+                        </span>
+
+                        <strong id="maintenance-vehicles">
+                            0
+                        </strong>
+
+                        <small>
+                            Under service
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= QUICK ACTIONS ================= -->
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <h2>
+                        Quick Actions
+                    </h2>
+
+                    <p>
+                        Frequently used management functions
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="quick-actions">
+
+
+                <a class="quick-action" href="customers.html">
+
+                    <span>＋</span>
+
+                    <div>
+
+                        <strong>
+                            Add Customer
+                        </strong>
+
+                        <small>
+                            Register a new customer
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+
+                <a class="quick-action" href="vehicles.html">
+
+                    <span>V</span>
+
+                    <div>
+
+                        <strong>
+                            Add Vehicle
+                        </strong>
+
+                        <small>
+                            Add a vehicle to fleet
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+
+                <a class="quick-action" href="rentals.html">
+
+                    <span>▣</span>
+
+                    <div>
+
+                        <strong>
+                            Create Rental
+                        </strong>
+
+                        <small>
+                            Start a new rental
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+
+                <a class="quick-action" href="payments.html">
+
+                    <span>₹</span>
+
+                    <div>
+
+                        <strong>
+                            Record Payment
+                        </strong>
+
+                        <small>
+                            Manage rental payment
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- ================= VEHICLES + RENTALS ================= -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- AVAILABLE VEHICLES -->
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <h2>
+                                Available Vehicles
+                            </h2>
+
+                            <p>
+                                Vehicles ready for rental
+                            </p>
+
+                        </div>
+
+
+                        <a href="vehicles.html">
+                            View All
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- Dynamic Vehicle List -->
+
+                    <div
+                        class="vehicle-list"
+                        id="vehicle-list">
+
+                        <!-- Vehicles from MySQL will appear here automatically -->
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- RECENT RENTALS -->
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <h2>
+                                Recent Rentals
+                            </h2>
+
+                            <p>
+                                Latest rental activity
+                            </p>
+
+                        </div>
+
+
+                        <a href="rentals.html">
+                            View All
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- Dynamic Rental List -->
+
+                    <div
+                        class="rental-list"
+                        id="rental-list">
+
+                        <!-- Rentals from MySQL will appear here automatically -->
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= FLEET + UPCOMING RETURNS ================= -->
+
+            <div class="bottom-grid">
+
+
+                <!-- ================= FLEET OVERVIEW ================= -->
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <h2>
+                                Fleet Overview
+                            </h2>
+
+                            <p>
+                                Current vehicle distribution
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="fleet-overview">
+
+
+                        <!-- AVAILABLE -->
+
+                        <div class="fleet-stat">
+
+                            <strong id="fleet-available-count">
+                                0
+                            </strong>
+
+                            <span>
+                                Available
+                            </span>
+
+                        </div>
+
+
+                        <!-- RENTED -->
+
+                        <div class="fleet-stat">
+
+                            <strong id="fleet-rented-count">
+                                0
+                            </strong>
+
+                            <span>
+                                Rented
+                            </span>
+
+                        </div>
+
+
+                        <!-- MAINTENANCE -->
+
+                        <div class="fleet-stat">
+
+                            <strong id="fleet-maintenance-count">
+                                0
+                            </strong>
+
+                            <span>
+                                Maintenance
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- DYNAMIC FLEET DISTRIBUTION BAR -->
+
+                    <div class="fleet-bar">
+
+
+                        <div
+                            class="fleet-available"
+                            id="fleet-available-bar">
+                        </div>
+
+
+                        <div
+                            class="fleet-rented"
+                            id="fleet-rented-bar">
+                        </div>
+
+
+                        <div
+                            class="fleet-maintenance"
+                            id="fleet-maintenance-bar">
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= UPCOMING RETURNS ================= -->
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <h2>
+                                Upcoming Returns
+                            </h2>
+
+                            <p>
+                                Vehicles expected to be returned
+                            </p>
+
+                        </div>
+
+
+                        <a href="rentals.html">
+                            View All
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- Dynamic Upcoming Returns List -->
+
+                    <div
+                        class="upcoming-returns"
+                        id="upcoming-returns">
+
+                        <!-- Upcoming returns from MySQL will appear here automatically -->
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- ================= ADMIN DASHBOARD JAVASCRIPT ================= -->
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

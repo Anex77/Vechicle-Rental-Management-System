@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | MOTORA Vehicles</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vehicles.css">
+    <link rel="stylesheet" href="css/admin-theme.css">
+</head>
+<body>
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-box">M</div>
+            <div>
+                <h2>MOTORA</h2>
+                <span>Vehicle Rental</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-title">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a href="vehicles.html" class="nav-item active">
+                <span class="nav-icon">▣</span>
+                Vehicles
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">▤</span>
+                Rentals
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">₹</span>
+                Payments
+            </a>
+
+            <p class="nav-title nav-space">MANAGEMENT</p>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                Maintenance
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">▥</span>
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="logout-btn">
+                <span>↪</span>
+                Logout
+            </a>
+
+            <div class="project-version">
+                MOTORA VEHICLES
+                <br>
+                <span>Version 1.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <header class="topbar">
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-search">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="vehicle-search"
+                    placeholder="Search vehicles..."
+                    autocomplete="off"
+                    aria-label="Search vehicles">
+            </div>
+
+            <div class="topbar-right">
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Admin</strong>
+                        <span>Administrator</span>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <div class="page-heading">
+                <div>
+                    <p class="breadcrumb">Dashboard / Vehicles</p>
+                    <h1>Vehicles</h1>
+                    <p>Manage your fleet, vehicle specifications, images and availability.</p>
+                </div>
+
+                <button
+                    class="primary-action"
+                    id="add-vehicle-btn"
+                    type="button">
+                    + Add Vehicle
+                </button>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="vehicle-summary-grid">
+                <div class="vehicle-summary-card">
+                    <div class="vehicle-summary-mark">ALL</div>
+                    <div>
+                        <span>Total Vehicles</span>
+                        <strong id="total-vehicles">0</strong>
+                    </div>
+                </div>
+
+                <div class="vehicle-summary-card">
+                    <div class="vehicle-summary-mark available-mark">OK</div>
+                    <div>
+                        <span>Available</span>
+                        <strong id="available-vehicles">0</strong>
+                    </div>
+                </div>
+
+                <div class="vehicle-summary-card">
+                    <div class="vehicle-summary-mark rented-mark">OUT</div>
+                    <div>
+                        <span>Rented</span>
+                        <strong id="rented-vehicles">0</strong>
+                    </div>
+                </div>
+
+                <div class="vehicle-summary-card">
+                    <div class="vehicle-summary-mark maintenance-mark">FIX</div>
+                    <div>
+                        <span>Maintenance</span>
+                        <strong id="maintenance-vehicles">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle records toolbar -->
+            <div class="vehicle-toolbar">
+                <div class="vehicle-toolbar-title">
+                    <strong>Vehicle Records</strong>
+                    <span id="vehicle-result-count">
+                        Current vehicles registered in the fleet
+                    </span>
+                </div>
+
+                <button
+                    class="vehicle-refresh-btn"
+                    id="refresh-vehicles-btn"
+                    type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <!-- Vehicle table -->
+            <div class="vehicle-table-card">
+                <div class="vehicle-table-wrapper">
+                    <table class="vehicle-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>VEHICLE</th>
+                            <th>REGISTRATION</th>
+                            <th>TYPE</th>
+                            <th>DAILY RATE</th>
+                            <th>SPECIFICATIONS</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="vehicle-table-body">
+                        <tr>
+                            <td colspan="8" class="vehicle-loading-row">
+                                Loading vehicles...
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Add / Edit vehicle modal -->
+<div
+    class="vehicle-modal-overlay"
+    id="vehicle-modal"
+    aria-hidden="true">
+
+    <section
+        class="vehicle-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="vehicle-modal-title">
+
+        <div class="vehicle-modal-header">
+            <div>
+                <p class="vehicle-modal-label">FLEET MANAGEMENT</p>
+                <h2 id="vehicle-modal-title">Add Vehicle</h2>
+                <p>Enter the vehicle details that customers will see.</p>
+            </div>
+
+            <button
+                type="button"
+                class="vehicle-modal-close"
+                id="close-vehicle-modal"
+                aria-label="Close dialog">
+                ×
+            </button>
+        </div>
+
+        <form id="vehicle-form" autocomplete="off">
+            <input type="hidden" id="vehicle-id">
+
+            <div class="vehicle-form-section">
+                <h3>Basic Information</h3>
+
+                <div class="vehicle-form-grid">
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-brand">Brand *</label>
+                        <input
+                            type="text"
+                            id="vehicle-brand"
+                            maxlength="50"
+                            placeholder="e.g. Hyundai"
+                            required>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-model">Model *</label>
+                        <input
+                            type="text"
+                            id="vehicle-model"
+                            maxlength="50"
+                            placeholder="e.g. Creta"
+                            required>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-registration">Registration Number *</label>
+                        <input
+                            type="text"
+                            id="vehicle-registration"
+                            maxlength="20"
+                            placeholder="e.g. KA01AB1234"
+                            autocapitalize="characters"
+                            required>
+                        <small class="vehicle-field-help">
+                            The number will be saved in uppercase.
+                        </small>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-rate">Daily Rental Rate (₹) *</label>
+                        <input
+                            type="number"
+                            id="vehicle-rate"
+                            min="1"
+                            step="0.01"
+                            placeholder="e.g. 2500"
+                            required>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-type">Vehicle Type *</label>
+                        <select id="vehicle-type" required>
+                            <option value="">Loading vehicle types...</option>
+                        </select>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-status">Status *</label>
+                        <select id="vehicle-status" required>
+                            <option value="Available">Available</option>
+                            <option value="Rented">Rented</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Retired">Retired</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vehicle-form-section">
+                <h3>Vehicle Specifications</h3>
+
+                <div class="vehicle-form-grid">
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-seats">Number of Seats *</label>
+                        <input
+                            type="number"
+                            id="vehicle-seats"
+                            min="1"
+                            max="15"
+                            step="1"
+                            value="5"
+                            required>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-fuel">Fuel Type *</label>
+                        <select id="vehicle-fuel" required>
+                            <option value="">Select fuel type</option>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Electric">Electric</option>
+                            <option value="CNG">CNG</option>
+                            <option value="LPG">LPG</option>
+                        </select>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-transmission">Transmission *</label>
+                        <select id="vehicle-transmission" required>
+                            <option value="">Select transmission</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Automatic">Automatic</option>
+                        </select>
+                    </div>
+
+                    <div class="vehicle-form-group">
+                        <label for="vehicle-luggage">Luggage Capacity *</label>
+                        <input
+                            type="text"
+                            id="vehicle-luggage"
+                            maxlength="30"
+                            placeholder="e.g. 2 Bags"
+                            required>
+                    </div>
+
+                    <div class="vehicle-form-group vehicle-form-full">
+                        <label class="vehicle-checkbox-label" for="vehicle-ac">
+                            <input
+                                type="checkbox"
+                                id="vehicle-ac"
+                                checked>
+                            <span>Air conditioning available</span>
+                        </label>
+                        <small class="vehicle-field-help">
+                            Uncheck this option if the vehicle does not have AC.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vehicle-form-section">
+                <h3>Vehicle Image</h3>
+
+                <div class="vehicle-image-upload-layout">
+                    <div class="vehicle-image-preview-area">
+                        <img
+                            id="vehicle-image-preview"
+                            alt="Vehicle image preview"
+                            hidden>
+
+                        <div
+                            class="vehicle-image-placeholder"
+                            id="vehicle-image-placeholder">
+                            <span class="vehicle-placeholder-icon">M</span>
+                            <strong>Photo preview</strong>
+                            <span>The selected image will appear here.</span>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-form-group vehicle-image-input-group">
+                        <label for="vehicle-image">Upload Vehicle Image</label>
+                        <input
+                            type="file"
+                            id="vehicle-image"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                        <small class="vehicle-field-help">
+                            JPG, PNG or WebP. Maximum file size: 5 MB.
+                        </small>
+
+                        <p
+                            class="vehicle-selected-file"
+                            id="vehicle-selected-file">
+                            No new image selected.
+                        </p>
+
+                        <p class="vehicle-image-note">
+                            Upload a clear photo so customers can recognise the vehicle.
+                            When editing, leaving this field empty keeps the existing image.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vehicle-form-actions">
+                <button
+                    type="button"
+                    class="vehicle-cancel-btn"
+                    id="cancel-vehicle-btn">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="vehicle-save-btn"
+                    id="save-vehicle-btn">
+                    Save Vehicle
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<div
+    id="vehicle-toast"
+    class="vehicle-toast"
+    role="status"
+    aria-live="polite"
+    hidden>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/vehicles.js"></script>
+</body>
+</html>

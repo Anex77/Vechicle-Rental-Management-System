@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Payment | MOTORA Vehicles</title>
+
+    <link rel="stylesheet" href="css/customer-sidebar.css">
+    <link rel="stylesheet" href="css/customer-dashboard.css">
+    <link rel="stylesheet" href="css/customer-payment.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-box">M</div>
+                <div>
+                    <h2>MOTORA</h2>
+                    <span>Vehicle Rental</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-title">Main Menu</p>
+                <a href="customer-dashboard.html" class="nav-item"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a href="browse-vehicles.html" class="nav-item"><span class="nav-icon">▣</span>Browse Vehicles</a>
+                <a href="my-rentals.html" class="nav-item"><span class="nav-icon">▤</span>My Rentals</a>
+                <a href="customer-payments.html" class="nav-item active"><span class="nav-icon">₹</span>Payments</a>
+                <p class="nav-title nav-space">Account</p>
+                <a href="my-profile.html" class="nav-item"><span class="nav-icon">♙</span>My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="logout-btn" id="logoutButton"><span class="nav-icon">↪</span>Logout</button>
+                <div class="project-version">
+                    MOTORA VEHICLES<br>
+                    <span>Vehicle Rental Management System</span><br>
+                    <span>Version 1.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- =====================================================
+                 TOPBAR
+                 ===================================================== -->
+            <header class="topbar">
+                <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+                <div class="topbar-title"><span>Customer Portal</span></div>
+                <div class="customer-profile">
+                    <div class="avatar" id="customerAvatar">C</div>
+                    <div class="customer-summary">
+                        <strong id="topbarCustomerName">Customer</strong>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content payment-page">
+
+                <a class="back-link" href="customer-payments.html">← Back to payments</a>
+
+                <!-- =================================================
+                     HERO BANNER
+                     ================================================= -->
+                <header class="payment-hero">
+                    <div class="payment-hero-content">
+                        <h1>Complete Your Payment</h1>
+                        <p>Choose your preferred payment method and split the payment as per your convenience.</p>
+                    </div>
+                </header>
+
+                <div class="payment-alert" id="pageAlert" role="alert" hidden></div>
+
+                <!-- =================================================
+                     PAYMENT SUMMARY
+                     ================================================= -->
+                <section class="payment-card" aria-labelledby="paymentSummaryTitle">
+                    <h2 id="paymentSummaryTitle">Payment Summary</h2>
+
+                    <div class="summary-card">
+                        <div class="summary-vehicle">
+                            <div class="summary-image" id="summaryImageWrap">
+                                <div class="summary-image-placeholder">Photo unavailable</div>
+                            </div>
+
+                            <div class="summary-vehicle-text">
+                                <h3 id="summaryVehicleName">Loading…</h3>
+                                <p class="summary-period" id="summaryRentalPeriod">—</p>
+                                <p class="summary-meta">
+                                    <span id="summaryRentalRef">Rental #—</span>
+                                    <span class="dot">•</span>
+                                    <span id="summaryRegistration">—</span>
+                                </p>
+                                <p class="summary-meta" id="summaryDuration">Duration: —</p>
+                            </div>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total Amount</span>
+                            <strong id="summaryTotalAmount">₹0.00</strong>
+                            <small id="summaryRemaining">Remaining ₹0.00</small>
+                        </div>
+                    </div>
+
+                    <div class="existing-payments" id="existingPayments" hidden>
+                        <p class="existing-title">Existing transactions for this rental</p>
+                        <ul class="existing-list" id="existingPaymentList"></ul>
+                        <p class="existing-note" id="existingPaymentNote"></p>
+                    </div>
+                </section>
+
+                <!-- =================================================
+                     SPLIT PAYMENT OPTIONS
+                     ================================================= -->
+                <section class="payment-card" aria-labelledby="splitTitle">
+                    <h2 id="splitTitle">Split Payment Options</h2>
+
+                    <div class="method-list" id="methodList">
+
+                        <label class="method-row" data-method="Card">
+                            <input type="radio" name="paymentMethod" value="Card" class="method-radio-input">
+                            <span class="method-radio" aria-hidden="true"></span>
+
+                            <span class="method-icon method-icon-card" aria-hidden="true">
+                                <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="1" y="1" width="30" height="22" rx="4" fill="#2F6FED"/>
+                                    <rect x="1" y="6.5" width="30" height="4" fill="#123B8C"/>
+                                    <rect x="5" y="16" width="9" height="3" rx="1.5" fill="#BFD4FF"/>
+                                </svg>
+                            </span>
+
+                            <span class="method-text">
+                                <strong>Credit / Debit Card</strong>
+                                <small>Pay securely with your card</small>
+                            </span>
+
+                            <span class="method-amount">
+                                <span class="currency">₹</span>
+                                <input type="number" id="cardAmount" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount to pay by card">
+                            </span>
+                        </label>
+
+                        <label class="method-row" data-method="UPI">
+                            <input type="radio" name="paymentMethod" value="UPI" class="method-radio-input">
+                            <span class="method-radio" aria-hidden="true"></span>
+
+                            <span class="method-icon method-icon-upi" aria-hidden="true">
+                                <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <text x="1" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1A1A1A">UP</text>
+                                    <text x="22" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#F26B21">I</text>
+                                </svg>
+                            </span>
+
+                            <span class="method-text">
+                                <strong>UPI</strong>
+                                <small>Pay using UPI apps (PhonePe, GPay, etc.)</small>
+                            </span>
+
+                            <span class="method-amount">
+                                <span class="currency">₹</span>
+                                <input type="number" id="upiAmount" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount to pay by UPI">
+                            </span>
+                        </label>
+
+                        <label class="method-row" data-method="Cash">
+                            <input type="radio" name="paymentMethod" value="Cash" class="method-radio-input">
+                            <span class="method-radio" aria-hidden="true"></span>
+
+                            <span class="method-icon method-icon-cash" aria-hidden="true">
+                                <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="1" y="1" width="30" height="22" rx="3" fill="#E4F3E4"/>
+                                    <rect x="1" y="1" width="30" height="22" rx="3" stroke="#6FA86F" stroke-width="1.5"/>
+                                    <circle cx="16" cy="12" r="6" fill="#7FC47F"/>
+                                    <circle cx="16" cy="12" r="4" fill="#3F8F3F"/>
+                                </svg>
+                            </span>
+
+                            <span class="method-text">
+                                <strong>Cash</strong>
+                                <small>Pay the remaining amount in cash</small>
+                            </span>
+
+                            <span class="method-amount">
+                                <span class="currency">₹</span>
+                                <input type="number" id="cashAmount" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="Amount to pay by cash">
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <p class="method-hint">
+                        Card and UPI transactions stay pending until they are verified.
+                        Cash allocations are confirmed by the MOTORA team after collection.
+                    </p>
+                </section>
+
+                <!-- =================================================
+                     SUMMARY FOOTER + SUBMIT
+                     ================================================= -->
+                <section class="payment-submit" aria-label="Payment allocation summary">
+                    <div class="total-strip" id="totalStrip">
+                        <div class="strip-left">
+                            <span class="strip-label">Total Paid</span>
+                            <strong id="allocatedGrade">₹0.00</strong>
+                            <small id="remainingGrade">Remaining ₹0.00</small>
+                        </div>
+
+                        <div class="strip-status" id="allocationStatus" role="status" aria-live="polite">
+                            <span class="status-icon" id="statusIcon">!</span>
+                            <span id="statusText">Allocate the full rental amount to continue</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="proceed-button" id="proceedButton" disabled>
+                        <span class="lock-icon" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor"/>
+                                <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                            </svg>
+                        </span>
+                        <span id="proceedButtonText">Proceed to Pay</span>
+                    </button>
+
+                    <p class="submit-note">
+                        Your payment will be recorded against this rental and confirmed by the
+                        administrator. Nothing is marked as paid automatically.
+                    </p>
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"><span id="toastMessage">Message</span></div>
+
+    <script src="js/customer-payment.js"></script>
+</body>
+
+</html>

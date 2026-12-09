@@ -1,0 +1,979 @@
+/* =========================================================
+   VEHICLE RENTAL MANAGEMENT SYSTEM
+   CUSTOMER PAGE
+========================================================= */
+
+
+/* =========================================================
+   PAGE HEADING
+========================================================= */
+
+.page-heading h1 {
+
+    font-size: 28px;
+
+    line-height: 1.15;
+
+    color: #111827;
+
+}
+
+
+.page-heading > div > p:last-child {
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   CUSTOMER SUMMARY
+========================================================= */
+
+.customer-summary {
+
+    margin-top: 26px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.customer-summary-card {
+
+    width: 230px;
+
+    min-height: 82px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 14px 18px;
+
+    box-sizing: border-box;
+
+}
+
+
+.customer-record-mark {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+}
+
+
+.customer-summary-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.customer-summary-info span {
+
+    font-size: 12px;
+
+    color: #4b5563;
+
+}
+
+
+.customer-summary-info strong {
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   CUSTOMER TOOLBAR
+========================================================= */
+
+.customer-toolbar {
+
+    width: 100%;
+
+    min-height: 54px;
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.customer-toolbar-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.customer-toolbar-title strong {
+
+    font-size: 15px;
+
+    color: #111827;
+
+}
+
+
+.customer-toolbar-title span {
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   REFRESH BUTTON
+========================================================= */
+
+.customer-refresh-btn {
+
+    border: 1px solid #d1d5db;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    border-radius: 8px;
+
+    min-height: 38px;
+
+    padding: 0 15px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .15s ease;
+
+}
+
+
+.customer-refresh-btn:hover {
+
+    background: #f9fafb;
+
+    border-color: #9ca3af;
+
+}
+
+
+.customer-refresh-btn:active {
+
+    transform: translateY(1px);
+
+}
+
+
+/* =========================================================
+   TABLE CARD
+========================================================= */
+
+.customer-table-card {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+.customer-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+/* =========================================================
+   CUSTOMER TABLE
+========================================================= */
+
+.customer-table {
+
+    width: 100%;
+
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+}
+
+
+.customer-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.customer-table th {
+
+    height: 48px;
+
+    padding: 0 16px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    color: #475569;
+
+    white-space: nowrap;
+
+}
+
+
+.customer-table td {
+
+    height: 62px;
+
+    padding: 0 16px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+}
+
+
+.customer-table tbody tr {
+
+    transition:
+        background .15s ease;
+
+}
+
+
+.customer-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+.customer-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* =========================================================
+   CUSTOMER NAME
+========================================================= */
+
+.customer-name-cell {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    min-width: 155px;
+
+}
+
+
+.customer-table-avatar {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+}
+
+
+.customer-name-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.customer-name-text strong {
+
+    font-size: 13px;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   TABLE DATA
+========================================================= */
+
+.customer-table td:nth-child(1) {
+
+    font-weight: 600;
+
+    color: #475569;
+
+}
+
+
+.customer-table td:nth-child(3),
+
+.customer-table td:nth-child(4),
+
+.customer-table td:nth-child(5),
+
+.customer-table td:nth-child(6) {
+
+    color: #475569;
+
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.customer-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.customer-edit-btn,
+
+.customer-delete-btn {
+
+    min-width: 58px;
+
+    height: 34px;
+
+    padding: 0 10px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all .2s ease;
+
+}
+
+
+.customer-edit-btn {
+
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+
+    color: #1f2937;
+
+}
+
+
+.customer-edit-btn:hover {
+
+    background: #f8fafc;
+
+    border-color: #94a3b8;
+
+}
+
+
+.customer-delete-btn {
+
+    border: 1px solid #fecaca;
+
+    background: #fff7f7;
+
+    color: #b91c1c;
+
+}
+
+
+.customer-delete-btn:hover {
+
+    background: #fef2f2;
+
+    border-color: #fca5a5;
+
+}
+
+
+/* =========================================================
+   LOADING / EMPTY ROW
+========================================================= */
+
+.loading-row {
+
+    height: 150px !important;
+
+    text-align: center !important;
+
+    color: #6b7280 !important;
+
+    font-size: 13px !important;
+
+}
+
+
+/* =========================================================
+   MODAL OVERLAY
+========================================================= */
+
+.customer-modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 23, 42, .48);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    z-index: 5000;
+
+}
+
+
+.customer-modal-overlay.active {
+
+    display: flex;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.customer-modal {
+
+    width: min(620px, 100%);
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, .25);
+
+    overflow: hidden;
+
+}
+
+
+.customer-modal-header {
+
+    padding: 22px 24px 18px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.customer-modal-label {
+
+    margin: 0 0 5px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #64748b;
+
+}
+
+
+.customer-modal-header h2 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+    color: #111827;
+
+}
+
+
+.customer-modal-header p:last-child {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+.customer-modal-close {
+
+    width: 34px;
+
+    height: 34px;
+
+    border: 1px solid #e5e7eb;
+
+    background: #ffffff;
+
+    border-radius: 8px;
+
+    color: #475569;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+}
+
+
+.customer-modal-close:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#customer-form {
+
+    padding: 22px 24px 24px;
+
+}
+
+
+.customer-form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+}
+
+
+.customer-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.customer-form-full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.customer-form-group label {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+}
+
+
+.customer-form-group input {
+
+    width: 100%;
+
+    height: 42px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    color: #111827;
+
+    background: #ffffff;
+
+}
+
+
+.customer-form-group input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+.customer-form-group input:focus {
+
+    border-color: #64748b;
+
+    box-shadow:
+        0 0 0 3px rgba(100, 116, 139, .12);
+
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.customer-form-actions {
+
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eef2f7;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+}
+
+
+.customer-cancel-btn,
+
+.customer-save-btn {
+
+    height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.customer-cancel-btn {
+
+    border: 1px solid #d1d5db;
+
+    background: #ffffff;
+
+    color: #374151;
+
+}
+
+
+.customer-cancel-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.customer-save-btn {
+
+    border: 1px solid #111827;
+
+    background: #111827;
+
+    color: #ffffff;
+
+}
+
+
+.customer-save-btn:hover {
+
+    background: #1f2937;
+
+}
+
+
+/* =========================================================
+   MOBILE CUSTOMER PAGE
+========================================================= */
+
+@media (max-width: 750px) {
+
+
+    .customer-summary-card {
+
+        width: 100%;
+
+        max-width: 280px;
+
+    }
+
+
+    .customer-toolbar {
+
+        align-items: flex-start;
+
+    }
+
+
+    .customer-toolbar-title strong {
+
+        font-size: 14px;
+
+    }
+
+
+    .customer-toolbar-title span {
+
+        font-size: 11px;
+
+    }
+
+
+    .customer-refresh-btn {
+
+        flex-shrink: 0;
+
+    }
+
+
+    .customer-table {
+
+        min-width: 950px;
+
+    }
+
+
+    .customer-modal {
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+
+    }
+
+
+    .customer-form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .customer-form-full {
+
+        grid-column: auto;
+
+    }
+
+
+    #customer-form {
+
+        padding: 20px;
+
+    }
+
+
+    .customer-modal-header {
+
+        padding: 20px;
+
+    }
+
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+
+    .customer-summary-card {
+
+        max-width: none;
+
+    }
+
+
+    .customer-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .customer-refresh-btn {
+
+        width: 100%;
+
+    }
+
+
+    .customer-form-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+
+    .customer-cancel-btn,
+
+    .customer-save-btn {
+
+        width: 100%;
+
+    }
+
+}

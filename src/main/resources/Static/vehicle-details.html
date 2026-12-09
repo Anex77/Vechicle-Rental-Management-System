@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Vehicle Details | MOTORA Vehicles
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/customer-sidebar.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="css/vehicle-details.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/vehicle-details-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                M
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="customer-dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="browse-vehicles.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Browse Vehicles
+
+            </a>
+
+
+            <a
+                href="my-rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Rentals
+
+            </a>
+
+
+            <a
+                href="customer-payments.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                ACCOUNT
+            </p>
+
+
+            <a
+                href="my-profile.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                class="logout-btn"
+                id="logoutButton"
+            >
+
+                <span class="nav-icon">
+                    ↪
+                </span>
+
+                Logout
+
+            </button>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Vehicle Rental Management System
+                </span>
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+
+            <button
+                type="button"
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-title">
+
+                <span>
+                    Customer Portal
+                </span>
+
+            </div>
+
+
+            <div class="customer-profile">
+
+                <div
+                    class="avatar"
+                    id="customerAvatar"
+                >
+                    C
+                </div>
+
+
+                <div class="customer-summary">
+
+                    <strong id="topbarCustomerName">
+                        Customer
+                    </strong>
+
+                    <span>
+                        Customer
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </header>
+
+
+        <section
+            class="page-content"
+            id="detailsPage"
+        >
+
+
+            <!-- BACK -->
+
+            <a
+                href="browse-vehicles.html"
+                class="back-link"
+            >
+                ← Back to Vehicles
+            </a>
+
+
+            <!-- =================================================
+                 HERO
+                 ================================================= -->
+
+            <div class="details-layout">
+                <div class="vehicle-overview">
+                    <section class="vehicle-hero">
+
+
+                <div class="large-image-wrapper">
+
+
+                    <div
+                        id="vehicleImage"
+                        class="vehicle-image-placeholder"
+                    >
+                        Photo unavailable
+                    </div>
+
+
+                    <span
+                        id="vehicleStatus"
+                        class="availability-badge"
+                    >
+                        Available
+                    </span>
+
+
+                </div>
+
+
+                <div class="vehicle-summary">
+
+
+                    <p
+                        id="vehicleBrand"
+                        class="vehicle-brand"
+                    >
+                        Brand
+                    </p>
+
+
+                    <h1 id="vehicleName">
+                        Vehicle
+                    </h1>
+
+
+                    <p
+                        id="vehicleType"
+                        class="vehicle-type"
+                    >
+                        Vehicle
+                    </p>
+
+
+                    <div class="daily-rate">
+
+                        <strong
+                            id="dailyRate"
+                        >
+                            ₹0
+                        </strong>
+
+
+                        <span>
+                            / day
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="availabilityText"
+                        class="availability-text"
+                    >
+                        ● Available for rental
+                    </p>
+
+
+                </div>
+
+
+                    </section>
+
+
+            <!-- =================================================
+                 LOWER CONTENT
+                 ================================================= -->
+
+                <!-- =================================================
+                     INFORMATION
+                     ================================================= -->
+
+                <section class="information-panel">
+
+
+                    <!-- VEHICLE DETAILS -->
+
+                    <div class="compact-section">
+
+                        <div class="compact-heading">
+
+                            <p class="eyebrow">
+                                VEHICLE INFORMATION
+                            </p>
+
+
+                            <h2>
+                                Vehicle Details
+                            </h2>
+
+                        </div>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Brand
+                                </span>
+
+                                <strong
+                                    id="detailBrand"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Model
+                                </span>
+
+                                <strong
+                                    id="detailModel"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Vehicle Type
+                                </span>
+
+                                <strong
+                                    id="detailType"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SPECIFICATIONS -->
+
+                    <div class="compact-section">
+
+                        <div class="compact-heading">
+
+                            <p class="eyebrow">
+                                SPECIFICATIONS
+                            </p>
+
+
+                            <h2>
+                                Vehicle Specifications
+                            </h2>
+
+                        </div>
+
+
+                        <div class="spec-grid">
+
+
+                            <div class="spec-card">
+
+                                <span>S</span>
+
+
+                                <div>
+
+                                    <small>
+                                        Seats
+                                    </small>
+
+
+                                    <strong
+                                        id="detailSeats"
+                                    >
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="spec-card">
+
+                                <span>F</span>
+
+
+                                <div>
+
+                                    <small>
+                                        Fuel
+                                    </small>
+
+
+                                    <strong
+                                        id="detailFuel"
+                                    >
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="spec-card">
+
+                                <span>T</span>
+
+
+                                <div>
+
+                                    <small>
+                                        Transmission
+                                    </small>
+
+
+                                    <strong
+                                        id="detailTransmission"
+                                    >
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="spec-card">
+
+                                <span>AC</span>
+
+
+                                <div>
+
+                                    <small>
+                                        Air Conditioning
+                                    </small>
+
+
+                                    <strong
+                                        id="detailAC"
+                                    >
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="spec-card">
+
+                                <span>L</span>
+
+
+                                <div>
+
+                                    <small>
+                                        Luggage
+                                    </small>
+
+
+                                    <strong
+                                        id="detailLuggage"
+                                    >
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- IDENTIFICATION -->
+
+                    <div class="compact-section">
+
+                        <div class="compact-heading">
+
+                            <p class="eyebrow">
+                                VEHICLE IDENTIFICATION
+                            </p>
+
+
+                            <h2>
+                                Identification
+                            </h2>
+
+                        </div>
+
+
+                        <div class="information-grid">
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Vehicle ID
+                                </span>
+
+
+                                <strong
+                                    id="detailVehicleId"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Registration Number
+                                </span>
+
+
+                                <strong
+                                    id="detailRegistration"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-card">
+
+                                <span>
+                                    Availability
+                                </span>
+
+
+                                <strong
+                                    id="detailAvailability"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    </section>
+                </div>
+
+
+                <!-- =================================================
+                     BOOKING
+                     ================================================= -->
+
+                <section class="booking-card">
+
+
+                    <div>
+
+                        <div class="booking-heading">
+
+
+                            <p class="eyebrow">
+                                RENTAL
+                            </p>
+
+
+                            <h2>
+                                Select Rental Dates
+                            </h2>
+
+
+                            <p>
+                                Choose your dates to calculate
+                                the rental cost.
+                            </p>
+
+
+                        </div>
+
+
+                        <div class="date-grid">
+
+
+                            <div class="date-field">
+
+                                <label
+                                    for="pickupDate"
+                                >
+                                    Pick-up Date
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    id="pickupDate"
+                                >
+
+                            </div>
+
+
+                            <div class="date-field">
+
+                                <label
+                                    for="returnDate"
+                                >
+                                    Return Date
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    id="returnDate"
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="cost-summary">
+
+
+                            <div>
+
+                                <span>
+                                    Duration
+                                </span>
+
+
+                                <strong
+                                    id="rentalDays"
+                                >
+                                    0 Days
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Daily Rate
+                                </span>
+
+
+                                <strong
+                                    id="summaryDailyRate"
+                                >
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="total-cost">
+
+                                <span>
+                                    Total Cost
+                                </span>
+
+
+                                <strong
+                                    id="totalCost"
+                                >
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="continue-button"
+                            id="continueBookingButton"
+                        >
+
+                            Continue to Booking →
+
+                        </button>
+
+
+                        <p
+                            id="bookingMessage"
+                            class="booking-message"
+                        ></p>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<script src="js/vehicle-data.js"></script>
+
+<script src="js/vehicle-details.js"></script>
+
+
+</body>
+
+</html>

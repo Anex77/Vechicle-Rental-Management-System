@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MOTORA Vehicles</title>
+    <link rel="stylesheet" href="css/customer-auth.css">
+</head>
+
+<body>
+
+<div class="auth-page register-page">
+    <div class="auth-brand" aria-hidden="true"></div>
+
+    <section class="auth-form-section">
+        <div class="auth-form-container">
+            <div class="auth-heading">
+                <p class="eyebrow">CUSTOMER ACCOUNT</p>
+                <h2>Create Account</h2>
+                <p>Join MOTORA to reserve vehicles and manage every trip.</p>
+            </div>
+
+            <form id="customerRegisterForm" class="auth-form" novalidate>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="firstName">First Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">•</span>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter first name" autocomplete="given-name" maxlength="50" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="lastName">Last Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">•</span>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter last name" autocomplete="family-name" maxlength="50" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">@</span>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" maxlength="100" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">+</span>
+                            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" maxlength="15" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group form-full">
+                    <label for="address">Address</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <span class="input-icon" aria-hidden="true">⌂</span>
+                        <textarea id="address" name="address" placeholder="Enter your address" maxlength="200" required></textarea>
+                    </div>
+                </div>
+
+                <div class="input-group form-full">
+                    <label for="drivingLicenseNo">Driving Licence Number</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon" aria-hidden="true">#</span>
+                        <input type="text" id="drivingLicenseNo" name="drivingLicenseNo" placeholder="Enter driving licence number" maxlength="50" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">•</span>
+                            <input type="password" id="password" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" maxlength="100" required>
+                            <button type="button" class="password-toggle" data-target="password" aria-label="Show password">Show</button>
+                        </div>
+                        <small class="field-hint">Use at least 8 characters.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon" aria-hidden="true">•</span>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" maxlength="100" required>
+                            <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+                <button type="submit" class="auth-submit" id="registerButton">Create Account <span aria-hidden="true">→</span></button>
+
+                <div class="auth-switch">
+                    <span>Already have an account?</span>
+                    <a href="customer-login.html">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<script src="js/customer-register.js"></script>
+</body>
+
+</html>

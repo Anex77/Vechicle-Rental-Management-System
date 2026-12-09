@@ -1,0 +1,653 @@
+/* =========================================================
+   VEHICLE RENTAL MANAGEMENT SYSTEM
+   REPORTS PAGE
+========================================================= */
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.report-summary-grid {
+
+    margin-top: 26px;
+
+    margin-bottom: 16px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+}
+
+
+.report-summary-card {
+
+    min-height: 88px;
+
+    padding: 15px 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.report-summary-mark {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: .6px;
+
+    flex-shrink: 0;
+
+}
+
+
+.report-summary-mark.active-mark {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.report-summary-mark.paid-mark {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.report-summary-card > div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.report-summary-card span {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+.report-summary-card strong {
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   SECONDARY METRICS
+========================================================= */
+
+.report-metrics-grid {
+
+    margin-bottom: 28px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+
+.report-metric-card {
+
+    min-height: 72px;
+
+    padding: 13px 14px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 6px;
+
+}
+
+
+.report-metric-card span {
+
+    font-size: 11px;
+
+    color: #64748b;
+
+    line-height: 1.3;
+
+}
+
+
+.report-metric-card strong {
+
+    font-size: 18px;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   REPORT SECTION
+========================================================= */
+
+.report-section {
+
+    margin-bottom: 28px;
+
+}
+
+
+.report-section-header {
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+}
+
+
+.report-section-header h2 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    color: #111827;
+
+}
+
+
+.report-section-header p {
+
+    margin: 5px 0 0;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.report-table-card {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+.report-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.report-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 720px;
+
+}
+
+
+.compact-report-table {
+
+    min-width: 500px;
+
+}
+
+
+.report-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.report-table th {
+
+    height: 46px;
+
+    padding: 0 14px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .65px;
+
+    color: #475569;
+
+    white-space: nowrap;
+
+}
+
+
+.report-table td {
+
+    min-height: 56px;
+
+    padding: 10px 14px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+}
+
+
+.report-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+.report-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+/* =========================================================
+   RENTAL CELLS
+========================================================= */
+
+.report-rental-id {
+
+    font-weight: 700;
+
+    color: #111827;
+
+}
+
+
+.report-customer {
+
+    font-weight: 700;
+
+    color: #111827;
+
+}
+
+
+.report-vehicle {
+
+    font-weight: 600;
+
+    color: #334155;
+
+}
+
+
+.report-total {
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+}
+
+
+.report-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 72px;
+
+    height: 27px;
+
+    padding: 0 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.report-status.active {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.report-status.completed {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+/* =========================================================
+   PAYMENT
+========================================================= */
+
+.report-payment-amount {
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+}
+
+
+.report-payment-method {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 48px;
+
+    height: 26px;
+
+    padding: 0 8px;
+
+    border-radius: 6px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    color: #475569;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.report-payment-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 65px;
+
+    height: 26px;
+
+    padding: 0 8px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.report-payment-status.paid {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.report-payment-status.pending {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+/* =========================================================
+   MAINTENANCE
+========================================================= */
+
+.report-maintenance-vehicle {
+
+    font-weight: 600;
+
+    color: #111827;
+
+}
+
+
+.report-maintenance-cost {
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   TWO COLUMN LAYOUT
+========================================================= */
+
+.report-two-column {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+.report-two-column .report-section {
+
+    min-width: 0;
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.report-loading-row {
+
+    height: 110px !important;
+
+    text-align: center !important;
+
+    color: #6b7280 !important;
+
+    font-size: 12px !important;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .report-summary-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .report-metrics-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .report-two-column {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .report-summary-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .report-metrics-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .report-table {
+
+        min-width: 720px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .report-metrics-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .report-section-header {
+
+        display: block;
+
+    }
+
+}

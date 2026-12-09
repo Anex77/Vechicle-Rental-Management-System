@@ -1,0 +1,233 @@
+.main-content .page-content {
+    max-width: 1120px;
+    color: #17362c;
+    background: #f5f2e9;
+}
+
+.page-content > .section-header h1 {
+    margin-bottom: 8px;
+    color: #17362c;
+    font-size: clamp(2.2rem, 3vw, 3rem);
+    letter-spacing: -0.05em;
+}
+
+.page-description {
+    color: #727d75;
+    font-size: 14px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.78fr) minmax(0, 1.7fr);
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.profile-card,
+.details-card {
+    border-color: #e3e0d7;
+    border-radius: 20px;
+    box-shadow: 0 14px 32px rgba(18, 63, 49, 0.06);
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+}
+
+.profile-avatar {
+    display: flex;
+    width: 82px;
+    height: 82px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    border: 4px solid #dfe8da;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #123f31, #286149);
+    color: #fff;
+    font-size: 27px;
+    font-weight: 800;
+    box-shadow: 0 12px 24px rgba(18, 63, 49, 0.16);
+}
+
+.profile-name {
+    color: #17362c;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.profile-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    color: #68756f;
+    font-size: 12px;
+}
+
+.profile-id strong {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #e0ebdd;
+    color: #123f31;
+    font-weight: 800;
+}
+
+.details-card {
+    padding: 22px;
+}
+
+.card-title,
+.password-card h2 {
+    margin: 0 0 15px;
+    color: #17362c;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+}
+
+.field input,
+.password-grid input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-color: #dfddd4;
+    border: 1px solid #dfddd4;
+    border-radius: 10px;
+    background: #fbfaf6;
+    color: #17362c;
+    font-size: 13px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    color: #17362c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input:focus,
+.password-grid input:focus {
+    outline: 3px solid rgba(18, 63, 49, 0.16);
+    border-color: #123f31;
+}
+
+.action-btn {
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.action-btn.primary {
+    background: #123f31;
+    color: #fff;
+}
+
+.action-btn.primary:hover {
+    background: #0b3025;
+}
+
+.action-btn.secondary {
+    border-color: #123f31;
+    background: #fff;
+    color: #123f31;
+}
+
+.action-btn:focus-visible {
+    outline: 3px solid rgba(18, 63, 49, 0.2);
+    outline-offset: 2px;
+}
+
+.action-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.password-card {
+    margin-top: 16px;
+}
+
+.password-card[hidden] {
+    display: none;
+}
+
+.password-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.alert {
+    min-height: 18px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.alert.error {
+    color: #9a4039;
+}
+
+.alert.success {
+    color: #1d6f4d;
+}
+
+@media (max-width: 760px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    .password-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions .action-btn {
+        width: 100%;
+    }
+
+    .details-card {
+        padding: 18px;
+    }
+}

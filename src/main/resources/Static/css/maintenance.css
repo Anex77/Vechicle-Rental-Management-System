@@ -1,0 +1,927 @@
+/* =========================================================
+   VEHICLE RENTAL MANAGEMENT SYSTEM
+   MAINTENANCE PAGE
+========================================================= */
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.page-heading h1 {
+
+    font-size: 28px;
+
+    line-height: 1.15;
+
+    color: #111827;
+
+}
+
+
+.page-heading > div > p:last-child {
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.maintenance-summary-grid {
+
+    margin-top: 26px;
+
+    margin-bottom: 24px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+}
+
+
+.maintenance-summary-card {
+
+    min-height: 88px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 15px 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.maintenance-summary-mark {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .6px;
+
+    flex-shrink: 0;
+
+}
+
+
+.vehicles-mark {
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+
+.cost-mark {
+
+    background: #f8fafc;
+
+    color: #111827;
+
+    font-size: 18px;
+
+}
+
+
+.maintenance-summary-card > div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.maintenance-summary-card span {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+.maintenance-summary-card strong {
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.maintenance-toolbar {
+
+    min-height: 54px;
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.maintenance-toolbar-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.maintenance-toolbar-title strong {
+
+    font-size: 15px;
+
+    color: #111827;
+
+}
+
+
+.maintenance-toolbar-title span {
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+.maintenance-refresh-btn {
+
+    height: 38px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.maintenance-refresh-btn:hover {
+
+    background: #f9fafb;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.maintenance-table-card {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+.maintenance-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.maintenance-table {
+
+    width: 100%;
+
+    min-width: 900px;
+
+    border-collapse: collapse;
+
+}
+
+
+.maintenance-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.maintenance-table th {
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    text-align: left;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+    color: #475569;
+
+    white-space: nowrap;
+
+}
+
+
+.maintenance-table td {
+
+    min-height: 64px;
+
+    padding: 12px 15px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+}
+
+
+.maintenance-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+.maintenance-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* =========================================================
+   VEHICLE
+========================================================= */
+
+.maintenance-vehicle-cell {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 170px;
+
+}
+
+
+.maintenance-vehicle-cell strong {
+
+    color: #111827;
+
+    font-size: 13px;
+
+}
+
+
+.maintenance-vehicle-cell span {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+}
+
+
+.maintenance-registration {
+
+    font-weight: 600;
+
+    color: #334155;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.maintenance-description {
+
+    max-width: 320px;
+
+    line-height: 1.45;
+
+    color: #475569;
+
+}
+
+
+/* =========================================================
+   COST
+========================================================= */
+
+.maintenance-cost {
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.maintenance-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.maintenance-edit-btn,
+
+.maintenance-delete-btn {
+
+    height: 33px;
+
+    padding: 0 10px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.maintenance-edit-btn {
+
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+
+    color: #1f2937;
+
+}
+
+
+.maintenance-edit-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.maintenance-delete-btn {
+
+    border: 1px solid #fecaca;
+
+    background: #fff7f7;
+
+    color: #b91c1c;
+
+}
+
+
+.maintenance-delete-btn:hover {
+
+    background: #fef2f2;
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.maintenance-loading-row {
+
+    height: 150px !important;
+
+    text-align: center !important;
+
+    color: #6b7280 !important;
+
+    font-size: 13px !important;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.maintenance-modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(15, 23, 42, .48);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    z-index: 5000;
+
+}
+
+
+.maintenance-modal-overlay.active {
+
+    display: flex;
+
+}
+
+
+.maintenance-modal {
+
+    width: min(620px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, .25);
+
+}
+
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.maintenance-modal-header {
+
+    padding: 22px 24px 18px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.maintenance-modal-label {
+
+    margin: 0 0 5px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #64748b;
+
+}
+
+
+.maintenance-modal-header h2 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+    color: #111827;
+
+}
+
+
+.maintenance-modal-header p:last-child {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+.maintenance-modal-close {
+
+    width: 34px;
+
+    height: 34px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+}
+
+
+.maintenance-modal-close:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#maintenance-form {
+
+    padding: 22px 24px 24px;
+
+}
+
+
+.maintenance-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+}
+
+
+.maintenance-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.maintenance-form-full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.maintenance-form-group label {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+}
+
+
+.maintenance-form-group input,
+
+.maintenance-form-group select,
+
+.maintenance-form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    outline: none;
+
+    font-size: 13px;
+
+    color: #111827;
+
+}
+
+
+.maintenance-form-group input,
+
+.maintenance-form-group select {
+
+    height: 42px;
+
+    padding: 0 12px;
+
+}
+
+
+.maintenance-form-group textarea {
+
+    padding: 11px 12px;
+
+    resize: vertical;
+
+    min-height: 95px;
+
+    font-family: inherit;
+
+    line-height: 1.45;
+
+}
+
+
+.maintenance-form-group input:focus,
+
+.maintenance-form-group select:focus,
+
+.maintenance-form-group textarea:focus {
+
+    border-color: #64748b;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(100, 116, 139, .12);
+
+}
+
+
+.maintenance-field-help {
+
+    font-size: 11px;
+
+    color: #94a3b8;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.maintenance-form-actions {
+
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eef2f7;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+}
+
+
+.maintenance-cancel-btn,
+
+.maintenance-save-btn {
+
+    height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.maintenance-cancel-btn {
+
+    border: 1px solid #d1d5db;
+
+    background: #ffffff;
+
+    color: #374151;
+
+}
+
+
+.maintenance-cancel-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.maintenance-save-btn {
+
+    border: 1px solid #111827;
+
+    background: #111827;
+
+    color: #ffffff;
+
+}
+
+
+.maintenance-save-btn:hover {
+
+    background: #1f2937;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .maintenance-summary-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .maintenance-table {
+
+        min-width: 900px;
+
+    }
+
+
+    .maintenance-form-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .maintenance-form-full {
+
+        grid-column: auto;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .maintenance-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .maintenance-refresh-btn {
+
+        width: 100%;
+
+    }
+
+
+    #maintenance-form {
+
+        padding: 20px;
+
+    }
+
+
+    .maintenance-modal-header {
+
+        padding: 20px;
+
+    }
+
+
+    .maintenance-form-actions {
+
+        flex-direction: column-reverse;
+
+    }
+
+
+    .maintenance-cancel-btn,
+
+    .maintenance-save-btn {
+
+        width: 100%;
+
+    }
+
+}

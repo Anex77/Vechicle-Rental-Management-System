@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Rentals | MOTORA Vehicles
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/rentals.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/admin-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                VR
+            </div>
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Customers
+
+            </a>
+
+
+            <a
+                href="vehicles.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Vehicles
+
+            </a>
+
+
+            <a
+                href="rentals.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Rentals
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Maintenance
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌖
+                </span>
+
+                Branch
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="index.html"
+                class="logout-btn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-search">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="rental-search"
+                    placeholder="Search rentals..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <section class="page-content">
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Dashboard / Rentals
+                    </p>
+
+
+                    <h1>
+                        Rentals
+                    </h1>
+
+
+                    <p>
+                        Manage vehicle rental transactions and returns.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-action"
+                    id="add-rental-btn"
+                    type="button"
+                >
+
+                    + Create Rental
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="rental-summary-grid">
+
+
+                <div class="rental-summary-card">
+
+                    <div class="rental-summary-mark">
+                        ALL
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Rentals
+                        </span>
+
+                        <strong
+                            id="total-rentals"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rental-summary-card">
+
+                    <div
+                        class="
+                            rental-summary-mark
+                            active-mark
+                        "
+                    >
+                        LIVE
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Active Rentals
+                        </span>
+
+                        <strong
+                            id="active-rentals"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rental-summary-card">
+
+                    <div
+                        class="
+                            rental-summary-mark
+                            completed-mark
+                        "
+                    >
+                        DONE
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Completed Rentals
+                        </span>
+
+                        <strong
+                            id="completed-rentals"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="pending-request-panels">
+
+                <section class="pending-request-panel">
+
+                    <div class="pending-request-panel-header">
+
+                        <h2>Pending Return Requests</h2>
+
+                    </div>
+
+                    <div class="pending-request-list" id="pending-return-requests">
+
+                        <div class="pending-request-empty">
+                            Loading return requests...
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="pending-request-panel">
+
+                    <div class="pending-request-panel-header">
+
+                        <h2>Pending Cancellation Requests</h2>
+
+                    </div>
+
+                    <div class="pending-request-list" id="pending-cancellation-requests">
+
+                        <div class="pending-request-empty">
+                            Loading cancellation requests...
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 TOOLBAR
+            ================================================== -->
+
+            <div class="rental-toolbar">
+
+
+                <div class="rental-toolbar-title">
+
+                    <strong>
+                        Rental Records
+                    </strong>
+
+                    <span>
+                        Current and completed rental transactions
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="rental-refresh-btn"
+                    id="refresh-rentals-btn"
+                    type="button"
+                >
+
+                    ↻
+                    Refresh
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="rental-table-card">
+
+
+                <div class="rental-table-wrapper">
+
+
+                    <table class="rental-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    CUSTOMER
+                                </th>
+
+                                <th>
+                                    VEHICLE
+                                </th>
+
+                                <th>
+                                    RENTAL DATE
+                                </th>
+
+                                <th>
+                                    RETURN DATE
+                                </th>
+
+                                <th>
+                                    TOTAL
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    ACTIONS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="rental-table-body"
+                        >
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="rental-loading-row"
+                                >
+                                    Loading rentals...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =========================================================
+     RENTAL MODAL
+========================================================= -->
+
+<div
+    class="rental-modal-overlay"
+    id="rental-modal"
+>
+
+
+    <div class="rental-modal">
+
+
+        <div class="rental-modal-header">
+
+
+            <div>
+
+                <p class="rental-modal-label">
+                    RENTAL
+                </p>
+
+
+                <h2
+                    id="rental-modal-title"
+                >
+                    Create Rental
+                </h2>
+
+
+                <p>
+                    Select a customer and an available vehicle.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="rental-modal-close"
+                id="close-rental-modal"
+                aria-label="Close"
+            >
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+        <form
+            id="rental-form"
+            autocomplete="off"
+        >
+
+
+            <input
+                type="hidden"
+                id="rental-id"
+            >
+
+
+            <div class="rental-form-grid">
+
+
+                <!-- CUSTOMER -->
+
+                <div
+                    class="
+                        rental-form-group
+                        rental-form-full
+                    "
+                >
+
+                    <label for="rental-customer">
+                        Customer
+                    </label>
+
+
+                    <select
+                        id="rental-customer"
+                        required
+                    >
+
+                        <option value="">
+                            Select customer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- VEHICLE -->
+
+                <div
+                    class="
+                        rental-form-group
+                        rental-form-full
+                    "
+                >
+
+                    <label for="rental-vehicle">
+                        Vehicle
+                    </label>
+
+
+                    <select
+                        id="rental-vehicle"
+                        required
+                    >
+
+                        <option value="">
+                            Select available vehicle
+                        </option>
+
+                    </select>
+
+
+                    <small
+                        class="rental-field-help"
+                        id="vehicle-rate-help"
+                    >
+                        Select a vehicle to see its daily rate.
+                    </small>
+
+                </div>
+
+
+                <!-- RENTAL DATE -->
+
+                <div class="rental-form-group">
+
+                    <label for="rental-date">
+                        Rental Date
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="rental-date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- RETURN DATE -->
+
+                <div class="rental-form-group">
+
+                    <label for="rental-return-date">
+                        Expected Return Date
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="rental-return-date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DAILY RATE -->
+
+                <div class="rental-form-group">
+
+                    <label>
+                        Daily Rate
+                    </label>
+
+
+                    <div
+                        class="rental-calculated-field"
+                        id="rental-daily-rate"
+                    >
+                        ₹0 / day
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div class="rental-form-group">
+
+                    <label>
+                        Estimated Total
+                    </label>
+
+
+                    <div
+                        class="
+                            rental-calculated-field
+                            rental-total-field
+                        "
+                        id="rental-total"
+                    >
+                        ₹0
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div
+                class="rental-form-note"
+            >
+
+                The total is calculated automatically from the vehicle's daily rate and rental duration.
+
+            </div>
+
+
+            <div class="rental-form-actions">
+
+
+                <button
+                    type="button"
+                    class="rental-cancel-btn"
+                    id="cancel-rental-btn"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="rental-save-btn"
+                >
+
+                    Save Rental
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     RETURN MODAL
+========================================================= -->
+
+<div
+    class="rental-modal-overlay"
+    id="return-modal"
+>
+
+
+    <div class="rental-return-modal">
+
+
+        <div class="rental-modal-header">
+
+
+            <div>
+
+                <p class="rental-modal-label">
+                    RETURN
+                </p>
+
+
+                <h2>
+                    Complete Rental
+                </h2>
+
+
+                <p>
+                    Enter the vehicle's actual return date.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="rental-modal-close"
+                id="close-return-modal"
+                aria-label="Close"
+            >
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+        <div class="rental-return-content">
+
+
+            <input
+                type="hidden"
+                id="return-rental-id"
+            >
+
+
+            <label
+                for="actual-return-date"
+            >
+                Actual Return Date
+            </label>
+
+
+            <input
+                type="date"
+                id="actual-return-date"
+                required
+            >
+
+
+            <div
+                class="rental-return-info"
+            >
+
+                The vehicle will be marked as <strong>Available</strong> after the rental is completed.
+
+            </div>
+
+
+            <div
+                class="rental-form-actions"
+            >
+
+
+                <button
+                    type="button"
+                    class="rental-cancel-btn"
+                    id="cancel-return-btn"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="rental-save-btn"
+                    id="complete-rental-btn"
+                >
+
+                    Complete Rental
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script src="js/sidebar.js"></script>
+
+<script src="js/rentals.js"></script>
+
+
+</body>
+
+</html>

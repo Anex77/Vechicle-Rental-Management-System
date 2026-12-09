@@ -1,0 +1,1407 @@
+/* =========================================================
+   VEHICLE RENTAL MANAGEMENT SYSTEM
+   RENTALS PAGE
+========================================================= */
+
+
+/* =========================================================
+   PAGE HEADING
+========================================================= */
+
+.page-heading h1 {
+
+    font-size: 28px;
+
+    line-height: 1.15;
+
+    color: #111827;
+
+}
+
+
+.page-heading > div > p:last-child {
+
+    font-size: 13px;
+
+    color: #6b7280;
+
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.rental-summary-grid {
+
+    margin-top: 26px;
+
+    margin-bottom: 24px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+}
+
+
+.rental-summary-card {
+
+    min-height: 88px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 15px 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.rental-summary-mark {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .6px;
+
+    flex-shrink: 0;
+
+}
+
+
+.active-mark {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.completed-mark {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+
+.rental-summary-card > div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.rental-summary-card span {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+.rental-summary-card strong {
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   PENDING REQUESTS
+========================================================= */
+
+.pending-request-panels {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+
+}
+
+.pending-request-panel {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+.pending-request-panel-header {
+
+    padding: 16px 18px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    background: #f8fafc;
+
+}
+
+.pending-request-panel-header h2 {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    color: #111827;
+
+}
+
+.pending-request-list {
+
+    padding: 12px 14px 14px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.pending-request-item {
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    background: #fff;
+
+}
+
+.pending-request-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+}
+
+.pending-request-header strong {
+
+    color: #111827;
+
+    font-size: 13px;
+
+}
+
+.pending-request-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 86px;
+
+    height: 26px;
+
+    border-radius: 999px;
+
+    padding: 0 10px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .4px;
+
+    text-transform: uppercase;
+
+}
+
+.pending-request-status.pending {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+.pending-request-status.accepted {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+.pending-request-status.rejected {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+.pending-request-meta {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 4px 10px;
+
+    font-size: 11px;
+
+    color: #475569;
+
+    margin-bottom: 10px;
+
+}
+
+.pending-request-meta strong {
+
+    color: #111827;
+
+}
+
+.pending-request-empty {
+
+    padding: 18px 10px;
+
+    border: 1px dashed #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+}
+
+.pending-request-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+    margin-top: 10px;
+
+}
+
+.request-decision-btn {
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    height: 32px;
+
+    padding: 0 10px;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.request-decision-btn.accept {
+
+    border-color: #bbf7d0;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+.request-decision-btn.reject {
+
+    border-color: #fecaca;
+
+    background: #fff7f7;
+
+    color: #b91c1c;
+
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.rental-toolbar {
+
+    min-height: 54px;
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.rental-toolbar-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+.rental-toolbar-title strong {
+
+    font-size: 15px;
+
+    color: #111827;
+
+}
+
+
+.rental-toolbar-title span {
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+.rental-refresh-btn {
+
+    height: 38px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.rental-refresh-btn:hover {
+
+    background: #f9fafb;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.rental-table-card {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+.rental-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.rental-table {
+
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+}
+
+
+.rental-table thead {
+
+    background: #f8fafc;
+
+}
+
+
+.rental-table th {
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    text-align: left;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+    color: #475569;
+
+    white-space: nowrap;
+
+}
+
+
+.rental-table td {
+
+    min-height: 64px;
+
+    padding: 12px 15px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+}
+
+
+.rental-table tbody tr:hover {
+
+    background: #fafafa;
+
+}
+
+
+.rental-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* =========================================================
+   CUSTOMER
+========================================================= */
+
+.rental-customer-cell {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 160px;
+
+}
+
+
+.rental-customer-avatar {
+
+    width: 35px;
+
+    height: 35px;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #1f2937;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+}
+
+
+.rental-customer-name {
+
+    font-weight: 700;
+
+    color: #111827;
+
+}
+
+
+/* =========================================================
+   VEHICLE
+========================================================= */
+
+.rental-vehicle-cell {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 160px;
+
+}
+
+
+.rental-vehicle-cell strong {
+
+    color: #111827;
+
+    font-size: 13px;
+
+}
+
+
+.rental-vehicle-cell span {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   TOTAL
+========================================================= */
+
+.rental-total {
+
+    font-weight: 700;
+
+    color: #111827;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.rental-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 82px;
+
+    height: 29px;
+
+    padding: 0 10px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+.rental-status.active {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.rental-status.completed {
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+}
+
+.rental-status.cancelled {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.rental-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.rental-edit-btn,
+
+.rental-return-btn,
+
+.rental-delete-btn {
+
+    height: 33px;
+
+    padding: 0 9px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.rental-edit-btn {
+
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+
+    color: #1f2937;
+
+}
+
+
+.rental-edit-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.rental-return-btn {
+
+    border: 1px solid #bbf7d0;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+
+.rental-return-btn:hover {
+
+    background: #dcfce7;
+
+}
+
+
+.rental-delete-btn {
+
+    border: 1px solid #fecaca;
+
+    background: #fff7f7;
+
+    color: #b91c1c;
+
+}
+
+
+.rental-delete-btn:hover {
+
+    background: #fef2f2;
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.rental-loading-row {
+
+    height: 150px !important;
+
+    text-align: center !important;
+
+    color: #6b7280 !important;
+
+    font-size: 13px !important;
+
+}
+
+
+/* =========================================================
+   MODAL OVERLAY
+========================================================= */
+
+.rental-modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(15, 23, 42, .48);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    z-index: 5000;
+
+}
+
+
+.rental-modal-overlay.active {
+
+    display: flex;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.rental-modal,
+
+.rental-return-modal {
+
+    width: min(650px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 25px 60px
+        rgba(15, 23, 42, .25);
+
+}
+
+
+/* =========================================================
+   MODAL HEADER
+========================================================= */
+
+.rental-modal-header {
+
+    padding: 22px 24px 18px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.rental-modal-label {
+
+    margin: 0 0 5px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #64748b;
+
+}
+
+
+.rental-modal-header h2 {
+
+    margin: 0;
+
+    font-size: 21px;
+
+    color: #111827;
+
+}
+
+
+.rental-modal-header p:last-child {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+}
+
+
+.rental-modal-close {
+
+    width: 34px;
+
+    height: 34px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+}
+
+
+.rental-modal-close:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+#rental-form {
+
+    padding: 22px 24px 24px;
+
+}
+
+
+.rental-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+}
+
+
+.rental-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.rental-form-full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.rental-form-group label,
+
+.rental-return-content label {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+}
+
+
+.rental-form-group select,
+
+.rental-form-group input,
+
+.rental-return-content input {
+
+    width: 100%;
+
+    height: 42px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    outline: none;
+
+    font-size: 13px;
+
+    color: #111827;
+
+}
+
+
+.rental-form-group select:focus,
+
+.rental-form-group input:focus,
+
+.rental-return-content input:focus {
+
+    border-color: #64748b;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(100, 116, 139, .12);
+
+}
+
+
+.rental-field-help {
+
+    font-size: 11px;
+
+    color: #94a3b8;
+
+}
+
+
+/* =========================================================
+   CALCULATED FIELDS
+========================================================= */
+
+.rental-calculated-field {
+
+    width: 100%;
+
+    height: 42px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: #334155;
+
+    display: flex;
+
+    align-items: center;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.rental-total-field {
+
+    color: #111827;
+
+    font-size: 15px;
+
+}
+
+
+/* =========================================================
+   FORM NOTE
+========================================================= */
+
+.rental-form-note {
+
+    margin: 0 24px;
+
+    padding: 11px 12px;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.rental-form-actions {
+
+    margin-top: 22px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eef2f7;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+}
+
+
+#rental-form .rental-form-actions {
+
+    margin-left: 24px;
+
+    margin-right: 24px;
+
+}
+
+
+.rental-cancel-btn,
+
+.rental-save-btn {
+
+    height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.rental-cancel-btn {
+
+    border: 1px solid #d1d5db;
+
+    background: #ffffff;
+
+    color: #374151;
+
+}
+
+
+.rental-cancel-btn:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.rental-save-btn {
+
+    border: 1px solid #111827;
+
+    background: #111827;
+
+    color: #ffffff;
+
+}
+
+
+.rental-save-btn:hover {
+
+    background: #1f2937;
+
+}
+
+
+/* =========================================================
+   RETURN MODAL
+========================================================= */
+
+.rental-return-content {
+
+    padding: 22px 24px 24px;
+
+}
+
+
+.rental-return-content > label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+}
+
+
+.rental-return-info {
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+.rental-return-content .rental-form-actions {
+
+    margin-top: 22px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .rental-summary-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .rental-toolbar {
+
+        align-items: flex-start;
+
+    }
+
+
+    .rental-table {
+
+        min-width: 1050px;
+
+    }
+
+
+    .rental-form-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .rental-form-full {
+
+        grid-column: auto;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .rental-toolbar {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .rental-refresh-btn {
+
+        width: 100%;
+
+    }
+
+
+    #rental-form {
+
+        padding: 20px;
+
+    }
+
+
+    .rental-modal-header {
+
+        padding: 20px;
+
+    }
+
+
+    .rental-form-note {
+
+        margin-left: 20px;
+
+        margin-right: 20px;
+
+    }
+
+
+    #rental-form .rental-form-actions {
+
+        margin-left: 20px;
+
+        margin-right: 20px;
+
+    }
+
+
+    .rental-form-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+
+    .rental-cancel-btn,
+
+    .rental-save-btn {
+
+        width: 100%;
+
+    }
+
+
+    .rental-return-content {
+
+        padding: 20px;
+
+    }
+
+}

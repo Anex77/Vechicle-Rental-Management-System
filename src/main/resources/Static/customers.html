@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Customers | MOTORA Vehicles
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/customers.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/admin-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                VR
+            </div>
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Customers
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Vehicles
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Rentals
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Maintenance
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌖
+                </span>
+
+                Branch
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="index.html"
+                class="logout-btn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- MOBILE SIDEBAR BUTTON -->
+
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+
+            <!-- GLOBAL SEARCH -->
+
+            <div class="topbar-search">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="topbar-customer-search"
+                    placeholder="Search customers..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- TOPBAR RIGHT -->
+
+            <div class="topbar-right">
+
+
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <section class="page-content">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Dashboard / Customers
+                    </p>
+
+
+                    <h1>
+                        Customers
+                    </h1>
+
+
+                    <p>
+                        Manage registered customers and their details.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-action"
+                    id="add-customer-btn"
+                    type="button"
+                >
+
+                    + Add Customer
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 CUSTOMER SUMMARY
+            ================================================== -->
+
+            <div class="customer-summary">
+
+
+                <div class="customer-summary-card">
+
+
+                    <div class="customer-record-mark">
+                        CRM
+                    </div>
+
+
+                    <div class="customer-summary-info">
+
+                        <span>
+                            Total Customers
+                        </span>
+
+                        <strong
+                            id="customer-count"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 CUSTOMER TOOLBAR
+            ================================================== -->
+
+            <div class="customer-toolbar">
+
+
+                <div class="customer-toolbar-title">
+
+                    <strong>
+                        Customer Records
+                    </strong>
+
+                    <span>
+                        Registered customer information
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="customer-refresh-btn"
+                    id="refresh-customers-btn"
+                    type="button"
+                >
+
+                    ↻
+                    Refresh
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 CUSTOMER TABLE
+            ================================================== -->
+
+            <div class="customer-table-card">
+
+
+                <div class="customer-table-wrapper">
+
+
+                    <table class="customer-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    CUSTOMER
+                                </th>
+
+                                <th>
+                                    PHONE
+                                </th>
+
+                                <th>
+                                    EMAIL
+                                </th>
+
+                                <th>
+                                    ADDRESS
+                                </th>
+
+                                <th>
+                                    DRIVING LICENSE
+                                </th>
+
+                                <th>
+                                    ACTIONS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="customer-table-body">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="loading-row"
+                                >
+                                    Loading customers...
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =========================================================
+     CUSTOMER MODAL
+========================================================= -->
+
+<div
+    class="customer-modal-overlay"
+    id="customer-modal"
+>
+
+
+    <div class="customer-modal">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="customer-modal-header">
+
+
+            <div>
+
+                <p class="customer-modal-label">
+                    CUSTOMER
+                </p>
+
+                <h2
+                    id="customer-modal-title"
+                >
+                    Add Customer
+                </h2>
+
+                <p>
+                    Enter the customer details below.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="customer-modal-close"
+                id="close-customer-modal"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form
+            id="customer-form"
+            autocomplete="off"
+        >
+
+
+            <input
+                type="hidden"
+                id="customer-id"
+            >
+
+
+            <div class="customer-form-grid">
+
+
+                <!-- FIRST NAME -->
+
+                <div class="customer-form-group">
+
+                    <label for="first-name">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="first-name"
+                        required
+                        placeholder="Enter first name"
+                    >
+
+                </div>
+
+
+                <!-- LAST NAME -->
+
+                <div class="customer-form-group">
+
+                    <label for="last-name">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="last-name"
+                        required
+                        placeholder="Enter last name"
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="customer-form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        required
+                        placeholder="Enter phone number"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="customer-form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        placeholder="Enter email address"
+                    >
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div
+                    class="customer-form-group customer-form-full"
+                >
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Enter address"
+                    >
+
+                </div>
+
+
+                <!-- LICENSE -->
+
+                <div
+                    class="customer-form-group customer-form-full"
+                >
+
+                    <label for="driving-license">
+                        Driving License Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="driving-license"
+                        required
+                        placeholder="Enter driving license number"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FORM BUTTONS -->
+
+            <div class="customer-form-actions">
+
+
+                <button
+                    type="button"
+                    class="customer-cancel-btn"
+                    id="cancel-customer-btn"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="customer-save-btn"
+                >
+
+                    Save Customer
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="js/sidebar.js"></script>
+
+<script src="js/customers.js"></script>
+
+
+</body>
+
+</html>

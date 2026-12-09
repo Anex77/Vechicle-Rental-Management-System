@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTORA Vehicles | Drive Beyond Limits</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="landing-page" aria-label="MOTORA Vehicles landing page">
+        <div class="landing-artwork">
+            <button type="button" id="bookNowButton" class="book-now-btn" aria-label="Book now"></button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("bookNowButton").addEventListener("click", async function () {
+                try {
+                    const response = await fetch("/api/auth/me", {
+                        method: "GET",
+                        credentials: "include",
+                        cache: "no-store"
+                    });
+
+                    if (response.ok) {
+                        const session = await response.json();
+                        if (session.role) {
+                            window.location.href = "browse-vehicles.html";
+                            return;
+                        }
+                    }
+
+                    window.location.href = "customer-login.html";
+                } catch (error) {
+                    console.error("Landing page auth check failed:", error);
+                    window.location.href = "customer-login.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

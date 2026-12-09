@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Maintenance | MOTORA Vehicles
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="css/maintenance.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/admin-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard-container">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                VR
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="customers.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                Customers
+
+            </a>
+
+
+            <a
+                href="vehicles.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Vehicles
+
+            </a>
+
+
+            <a
+                href="rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                Rentals
+
+            </a>
+
+
+            <a
+                href="payments.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                MANAGEMENT
+            </p>
+
+
+            <a
+                href="maintenance.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                Maintenance
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌖
+                </span>
+
+                Branch
+
+            </a>
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                Reports
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="index.html"
+                class="logout-btn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+
+            <button
+                class="mobile-menu"
+                id="sidebar-toggle"
+                type="button"
+                aria-label="Toggle sidebar"
+                aria-expanded="false"
+            >
+
+                ☰
+
+            </button>
+
+
+            <div class="topbar-search">
+
+                <span>
+                    ⌕
+                </span>
+
+
+                <input
+                    type="text"
+                    id="maintenance-search"
+                    placeholder="Search maintenance..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Notifications"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ⌄
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <section class="page-content">
+
+
+            <!-- =================================================
+                 HEADING
+            ================================================== -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <p class="breadcrumb">
+                        Dashboard / Maintenance
+                    </p>
+
+
+                    <h1>
+                        Maintenance
+                    </h1>
+
+
+                    <p>
+                        Keep track of vehicle maintenance history and service costs.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-action"
+                    id="add-maintenance-btn"
+                    type="button"
+                >
+
+                    + Add Maintenance
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <div class="maintenance-summary-grid">
+
+
+                <div class="maintenance-summary-card">
+
+
+                    <div class="maintenance-summary-mark">
+                        ALL
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Maintenance Records
+                        </span>
+
+
+                        <strong
+                            id="total-maintenance"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="maintenance-summary-card">
+
+
+                    <div
+                        class="
+                            maintenance-summary-mark
+                            vehicles-mark
+                        "
+                    >
+                        CAR
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Vehicles Serviced
+                        </span>
+
+
+                        <strong
+                            id="vehicles-serviced"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="maintenance-summary-card">
+
+
+                    <div
+                        class="
+                            maintenance-summary-mark
+                            cost-mark
+                        "
+                    >
+                        ₹
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Maintenance Cost
+                        </span>
+
+
+                        <strong
+                            id="total-maintenance-cost"
+                        >
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TOOLBAR
+            ================================================== -->
+
+            <div class="maintenance-toolbar">
+
+
+                <div class="maintenance-toolbar-title">
+
+                    <strong>
+                        Maintenance Records
+                    </strong>
+
+
+                    <span>
+                        Service history for vehicles in the fleet
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="maintenance-refresh-btn"
+                    id="refresh-maintenance-btn"
+                    type="button"
+                >
+
+                    ↻
+                    Refresh
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TABLE
+            ================================================== -->
+
+            <div class="maintenance-table-card">
+
+
+                <div class="maintenance-table-wrapper">
+
+
+                    <table class="maintenance-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    VEHICLE
+                                </th>
+
+                                <th>
+                                    REGISTRATION
+                                </th>
+
+                                <th>
+                                    DATE
+                                </th>
+
+                                <th>
+                                    DESCRIPTION
+                                </th>
+
+                                <th>
+                                    COST
+                                </th>
+
+                                <th>
+                                    ACTIONS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="maintenance-table-body"
+                        >
+
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="maintenance-loading-row"
+                                >
+
+                                    Loading maintenance records...
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =========================================================
+     MAINTENANCE MODAL
+========================================================= -->
+
+<div
+    class="maintenance-modal-overlay"
+    id="maintenance-modal"
+>
+
+
+    <div class="maintenance-modal">
+
+
+        <div class="maintenance-modal-header">
+
+
+            <div>
+
+                <p class="maintenance-modal-label">
+                    FLEET
+                </p>
+
+
+                <h2
+                    id="maintenance-modal-title"
+                >
+                    Add Maintenance
+                </h2>
+
+
+                <p>
+                    Record a maintenance service for a vehicle.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="maintenance-modal-close"
+                id="close-maintenance-modal"
+                aria-label="Close"
+            >
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+        <form
+            id="maintenance-form"
+            autocomplete="off"
+        >
+
+
+            <input
+                type="hidden"
+                id="maintenance-id"
+            >
+
+
+            <div class="maintenance-form-grid">
+
+
+                <!-- VEHICLE -->
+
+                <div
+                    class="
+                        maintenance-form-group
+                        maintenance-form-full
+                    "
+                >
+
+                    <label for="maintenance-vehicle">
+                        Vehicle
+                    </label>
+
+
+                    <select
+                        id="maintenance-vehicle"
+                        required
+                    >
+
+                        <option value="">
+                            Select vehicle
+                        </option>
+
+                    </select>
+
+
+                    <small
+                        class="maintenance-field-help"
+                    >
+                        Select the vehicle by name and registration number.
+                    </small>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="maintenance-form-group">
+
+                    <label for="maintenance-date">
+                        Maintenance Date
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="maintenance-date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- COST -->
+
+                <div class="maintenance-form-group">
+
+                    <label for="maintenance-cost">
+                        Cost
+                    </label>
+
+
+                    <input
+                        type="number"
+                        id="maintenance-cost"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        placeholder="e.g. 4500"
+                    >
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div
+                    class="
+                        maintenance-form-group
+                        maintenance-form-full
+                    "
+                >
+
+                    <label for="maintenance-description">
+                        Description
+                    </label>
+
+
+                    <textarea
+                        id="maintenance-description"
+                        rows="4"
+                        maxlength="255"
+                        required
+                        placeholder="e.g. Engine servicing and oil change"
+                    ></textarea>
+
+
+                    <small
+                        class="maintenance-field-help"
+                    >
+                        Maximum 255 characters.
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="maintenance-form-actions">
+
+
+                <button
+                    type="button"
+                    class="maintenance-cancel-btn"
+                    id="cancel-maintenance-btn"
+                >
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="maintenance-save-btn"
+                >
+
+                    Save Maintenance
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<script src="js/sidebar.js"></script>
+
+<script src="js/maintenance.js"></script>
+
+
+</body>
+
+</html>

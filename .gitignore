@@ -1,0 +1,14 @@
+target/
+.idea/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+
+# Local snapshots and database exports may contain private data or credentials.
+/vehicle_rental_system_before_premium_fleet.sql
+/vehicle-module-current.txt
+
+# Local coursework documents are not required to build or run the application.
+*.docx

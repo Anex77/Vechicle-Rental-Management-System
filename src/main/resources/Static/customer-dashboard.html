@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Customer Dashboard | MOTORA Vehicles
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/customer-sidebar.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/customer-dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                M
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="customer-dashboard.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="browse-vehicles.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Browse Vehicles
+
+            </a>
+
+
+            <a
+                href="my-rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Rentals
+
+            </a>
+
+
+            <a
+                href="customer-payments.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                ACCOUNT
+            </p>
+
+
+            <a
+                href="my-profile.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <button
+                type="button"
+                class="logout-btn"
+                id="logoutButton"
+            >
+
+                <span class="nav-icon">
+                    ↪
+                </span>
+
+                Logout
+
+            </button>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Vehicle Rental Management System
+                </span>
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <button
+                type="button"
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-title">
+
+                <span>
+                    Customer Portal
+                </span>
+
+            </div>
+
+
+            <div class="customer-profile">
+
+
+                <div
+                    class="avatar"
+                    id="customerAvatar"
+                >
+                    C
+                </div>
+
+
+                <div class="customer-summary">
+
+                    <strong id="topbarCustomerName">
+                        Customer
+                    </strong>
+
+                    <span>
+                        Customer
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =====================================================
+             PAGE CONTENT
+             ===================================================== -->
+
+        <section class="page-content">
+
+
+            <!-- =================================================
+                 WELCOME PANEL
+                 ================================================= -->
+
+            <section class="welcome-card">
+
+
+                <div class="welcome-content">
+
+
+                    <p class="eyebrow">
+                        CUSTOMER DASHBOARD
+                    </p>
+
+
+                    <h1>
+
+                        Welcome back,
+                        <span id="welcomeCustomerName">
+                            Customer
+                        </span>
+
+                    </h1>
+
+
+                    <p>
+                        Find the right vehicle for your next
+                        journey and manage your rental experience
+                        from one place.
+                    </p>
+
+
+                    <a
+                        href="browse-vehicles.html"
+                        class="primary-button"
+                    >
+
+                        Browse All Vehicles
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+            <section class="customer-stats" aria-label="Rental overview">
+
+                <article class="customer-stat-card total-spent-card">
+                    <div class="total-spent-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2.5" y="5.5" width="19" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M2.5 10h19" stroke="currentColor" stroke-width="1.6"/>
+                            <circle cx="17" cy="15" r="1.4" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="total-spent-body">
+                        <span>Total Spent</span>
+                        <strong id="totalSpent">—</strong>
+                        <small>Updated after payment approval</small>
+                    </div>
+                </article>
+
+                <article class="customer-stat-card">
+                    <span>Available Vehicles</span>
+                    <strong id="availableVehicleCount">—</strong>
+                </article>
+                <article class="customer-stat-card">
+                    <span>My Rentals</span>
+                    <strong id="myRentalCount">—</strong>
+                </article>
+                <article class="customer-stat-card">
+                    <span>Upcoming Rentals</span>
+                    <strong id="upcomingRentalCount">—</strong>
+                </article>
+            </section>
+
+            <!-- =================================================
+                 EXPLORE VEHICLES
+                 ================================================= -->
+
+            <section class="explore-section">
+
+
+                <div class="section-header">
+
+
+                    <div>
+
+                        <p class="eyebrow">
+                            VEHICLE COLLECTION
+                        </p>
+
+
+                        <h2>
+                            Explore Our Vehicles
+                        </h2>
+
+
+                        <p>
+                            Take a look at some of our available
+                            vehicles.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- VEHICLE PREVIEW CARDS -->
+
+                <div
+                    class="preview-grid"
+                    id="previewGrid"
+                >
+
+
+                    <div class="preview-loading">
+
+                        <div class="loader"></div>
+
+                        <span>
+                            Loading vehicles...
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- VIEW ALL -->
+
+                <div class="view-all-wrapper">
+
+
+                    <a
+                        href="browse-vehicles.html"
+                        class="view-all-button"
+                    >
+
+                        View All Vehicles
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<!-- =====================================================
+     TOAST
+     ===================================================== -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <span id="toastMessage">
+        Message
+    </span>
+
+</div>
+
+
+<script src="js/vehicle-data.js"></script>
+
+<script src="js/customer-dashboard.js"></script>
+
+
+</body>
+
+</html>

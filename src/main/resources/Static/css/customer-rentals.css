@@ -1,0 +1,735 @@
+/* =========================================================
+   MOTORA - MY RENTALS (redesigned)
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.rentals-page {
+    max-width: 1200px;
+    padding-bottom: 58px;
+}
+
+/* ---------------------------------------------------------
+   HERO
+   --------------------------------------------------------- */
+
+.rentals-hero {
+    position: relative;
+    min-height: 172px;
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 36px 38px;
+    display: flex;
+    align-items: center;
+    background: #0a3d2e;
+    box-shadow: 0 18px 34px rgba(6, 59, 44, 0.14);
+}
+
+.rentals-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../images/porsche-911-gt3-rs.jpg');
+    background-size: cover;
+    background-position: center 62%;
+    opacity: 0.72;
+}
+
+.rentals-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 48, 36, 0.97) 0%,
+        rgba(7, 54, 40, 0.9) 42%,
+        rgba(9, 62, 45, 0.35) 100%
+    );
+}
+
+.rentals-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    color: #fff;
+}
+
+.rentals-hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 2.6vw, 2.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+}
+
+.rentals-hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   SUMMARY CARDS
+   --------------------------------------------------------- */
+
+.rental-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 0;
+}
+
+.rental-summary-card {
+    padding: 16px 18px;
+    border: 1px solid #e7e3d8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(16, 45, 37, 0.04);
+}
+
+.rental-summary-card span {
+    display: block;
+    color: #737c75;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.rental-summary-card strong {
+    display: block;
+    margin-top: 6px;
+    color: #163528;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+/* ---------------------------------------------------------
+   FILTERS
+   --------------------------------------------------------- */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 18px;
+}
+
+.filter-chip {
+    border: 1px solid #ddd9cc;
+    border-radius: 999px;
+    background: #fff;
+    color: #1d3a30;
+    padding: 9px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease,
+        color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.filter-chip:hover {
+    border-color: #b7c9b9;
+    background: #f9fbf7;
+}
+
+.filter-chip.active {
+    background: #0d4a37;
+    border-color: #0d4a37;
+    color: #fff;
+    box-shadow: 0 8px 16px rgba(13, 74, 55, 0.18);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid rgba(13, 74, 55, 0.35);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   CARD GRID
+   --------------------------------------------------------- */
+
+.rentals-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.rental-card {
+    display: grid;
+    grid-template-columns: 206px minmax(0, 1fr) 172px;
+    gap: 20px;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid #e7e3d8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(16, 45, 37, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rental-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(16, 45, 37, 0.07);
+}
+
+.rental-media {
+    width: 206px;
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f1e8;
+}
+
+.rental-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.rental-image-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f2e9, #e2e9de);
+    color: var(--motora-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.rental-info {
+    min-width: 0;
+}
+
+.rental-headline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.rental-title {
+    margin: 0;
+    color: var(--motora-text);
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-badge.active {
+    background: #dff0e2;
+    color: #1c6b43;
+}
+
+.status-badge.upcoming {
+    background: #fdf0d8;
+    color: #9a6714;
+}
+
+.status-badge.completed {
+    background: #eceee8;
+    color: #55645c;
+}
+
+.status-badge.cancelled {
+    background: #fbe4e2;
+    color: #b23a2e;
+}
+
+.rental-sub {
+    margin: 0 0 10px;
+    color: var(--motora-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.rental-sub .dot {
+    margin: 0 6px;
+    color: #c3c8be;
+}
+
+.rental-facts {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+}
+
+.rental-facts .fact {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 9px;
+    align-items: start;
+}
+
+.fact-icon {
+    color: #8a9489;
+    line-height: 0;
+    padding-top: 2px;
+}
+
+.fact-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.fact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.fact-label {
+    color: #93998c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.fact-value {
+    color: var(--motora-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.fact {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+}
+
+.fact dt {
+    color: #93998c;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.fact dd {
+    margin: 0;
+    color: var(--motora-text);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.pay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pay-badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pay-badge.paid {
+    background: #e7f4ea;
+    color: #1f6b43;
+}
+
+.pay-badge.pending {
+    background: #fdf3e0;
+    color: #a86a10;
+}
+
+.pay-badge.partially-paid {
+    background: #e7eefb;
+    color: #2b5ba8;
+}
+
+.pay-badge.rejected {
+    background: #fdeceb;
+    color: #b0382d;
+}
+
+/* ---------------------------------------------------------
+   ACTIONS
+   --------------------------------------------------------- */
+
+.rental-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rental-actions .btn {
+    width: 100%;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.btn.outline {
+    border-color: #d8d4c8;
+    background: #fff;
+    color: #1b3a2f;
+}
+
+.btn.outline:hover {
+    background: #f8f7f1;
+    border-color: #bcc9bb;
+}
+
+.btn.primary {
+    background: #0d4a37;
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: #0a3c2d;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: #6b776f;
+}
+
+.btn.ghost:hover {
+    color: #1b3a2f;
+}
+
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   STATES
+   --------------------------------------------------------- */
+
+.rentals-loading,
+.rentals-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 210px;
+    padding: 30px;
+    border: 1px solid #e7e3d8;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--motora-muted);
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.rentals-empty strong {
+    color: var(--motora-text);
+    font-size: 14px;
+}
+
+.rentals-alert {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border: 1px solid #f0c7c2;
+    border-radius: 10px;
+    background: #fdf0ee;
+    color: #a33a2d;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   DETAILS MODAL
+   --------------------------------------------------------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 18px;
+    background: rgba(9, 32, 25, 0.58);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    padding: 26px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 28px 60px rgba(6, 32, 24, 0.3);
+    animation: modal-in 0.18s ease;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f0e8;
+    color: #46544c;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #e8e5da;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-right: 34px;
+}
+
+.modal-image {
+    width: 200px;
+    height: 122px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f1e8;
+    flex-shrink: 0;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-eyebrow {
+    margin: 0 0 4px;
+    color: #93998c;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.modal-heading h2 {
+    margin: 0 0 8px;
+    color: var(--motora-text);
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #eee9dc;
+    border-radius: 12px;
+    background: #faf9f3;
+}
+
+.modal-section {
+    margin-top: 18px;
+}
+
+.modal-section h3 {
+    margin: 0 0 10px;
+    color: #6d7871;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.modal-payments {
+    display: grid;
+    gap: 8px;
+}
+
+.tx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #ece8dd;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 12.5px;
+    color: var(--motora-text);
+}
+
+.tx-row strong {
+    font-weight: 700;
+}
+
+.tx-row .tx-empty {
+    color: var(--motora-muted);
+    font-size: 12px;
+}
+
+.modal-request {
+    margin: 0;
+    color: #4b5a52;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 1020px) {
+    .rental-card {
+        grid-template-columns: 184px minmax(0, 1fr);
+    }
+
+    .rental-media {
+        width: 184px;
+        height: 126px;
+    }
+
+    .rental-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+        padding-top: 12px;
+        border-top: 1px solid #f0ece0;
+    }
+
+    .rental-actions .btn {
+        flex: 1 1 140px;
+        width: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .rentals-page {
+        padding: 22px 18px 46px;
+    }
+
+    .rentals-hero {
+        padding: 26px 24px;
+        min-height: 150px;
+    }
+
+    .rental-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .rental-card {
+        grid-template-columns: 1fr;
+    }
+
+    .rental-media {
+        width: 100%;
+        height: 172px;
+    }
+
+    .modal-card {
+        padding: 20px;
+    }
+
+    .modal-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-image {
+        width: 100%;
+        height: 168px;
+    }
+
+    .modal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .filter-chip {
+        flex: 0 0 auto;
+    }
+}

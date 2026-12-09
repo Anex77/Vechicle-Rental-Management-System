@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Browse Vehicles | MOTORA Vehicles
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="css/customer-sidebar.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="css/browse-vehicles.css"
+    >
+    <link
+        rel="stylesheet"
+        href="css/browse-vehicles-theme.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-box">
+                M
+            </div>
+
+
+            <div>
+
+                <h2>
+                    MOTORA
+                </h2>
+
+                <span>
+                    Vehicle Rental
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+
+            <p class="nav-title">
+                MAIN MENU
+            </p>
+
+
+            <a
+                href="customer-dashboard.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="browse-vehicles.html"
+                class="nav-item active"
+            >
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                Browse Vehicles
+
+            </a>
+
+
+            <a
+                href="my-rentals.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                My Rentals
+
+            </a>
+
+
+            <a
+                href="customer-payments.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ₹
+                </span>
+
+                Payments
+
+            </a>
+
+
+            <p class="nav-title nav-space">
+                ACCOUNT
+            </p>
+
+
+            <a
+                href="my-profile.html"
+                class="nav-item"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                My Profile
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+
+            <button
+                type="button"
+                class="logout-btn"
+                id="logoutButton"
+            >
+
+                <span class="nav-icon">
+                    ↪
+                </span>
+
+                Logout
+
+            </button>
+
+
+            <div class="project-version">
+
+                MOTORA VEHICLES
+
+                <br>
+
+                <span>
+                    Vehicle Rental Management System
+                </span>
+
+                <br>
+
+                <span>
+                    Version 1.0
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+
+            <button
+                type="button"
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-title">
+
+                <span>
+                    Customer Portal
+                </span>
+
+            </div>
+
+
+            <div class="customer-profile">
+
+
+                <div
+                    class="avatar"
+                    id="customerAvatar"
+                >
+                    C
+                </div>
+
+
+                <div class="customer-summary">
+
+                    <strong id="topbarCustomerName">
+                        Customer
+                    </strong>
+
+                    <span>
+                        Customer
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             PAGE
+             ===================================================== -->
+
+        <section class="page-content">
+
+
+            <div class="page-heading">
+
+
+                <p class="eyebrow">
+                    VEHICLE COLLECTION
+                </p>
+
+
+                <h1>
+                    Browse Vehicles
+                </h1>
+
+
+                <p>
+                    Explore the fleet, compare options and check availability
+                    before you book.
+                </p>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TOOLBAR
+                 ================================================= -->
+
+            <div class="vehicle-toolbar">
+
+
+                <div class="search-box">
+
+
+                    <span>
+                        ⌕
+                    </span>
+
+
+                    <input
+                        type="text"
+                        id="vehicleSearch"
+                        placeholder="Search vehicles (brand, model, type...)"
+                    >
+
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                    </select>
+
+
+                    <span>
+                        ⌄
+                    </span>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <select id="brandFilter">
+
+                        <option value="all">
+                            All Brands
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <select id="priceFilter">
+
+                        <option value="all">
+                            All Prices
+                        </option>
+
+                        <option value="0-1500">
+                            Under ₹1,500
+                        </option>
+
+                        <option value="1500-2000">
+                            ₹1,500 – ₹2,000
+                        </option>
+
+                        <option value="2000-3000">
+                            ₹2,000 – ₹3,000
+                        </option>
+
+                        <option value="3000+">
+                            ₹3,000+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-box">
+
+                    <select id="availabilityFilter" aria-label="Filter by availability">
+
+                        <option value="available">Available</option>
+
+                        <option value="unavailable">Unavailable</option>
+
+                        <option value="all">All Availability</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-box">
+
+                    <select id="priceSort" aria-label="Sort by price">
+
+                        <option value="default">Featured</option>
+
+                        <option value="low-to-high">Price: Low to High</option>
+
+                        <option value="high-to-low">Price: High to Low</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="view-controls">
+
+
+                    <button
+                        type="button"
+                        class="view-button active"
+                        id="gridViewButton"
+                    >
+                        ▦
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="view-button"
+                        id="listViewButton"
+                    >
+                        ☷
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="results-header">
+
+
+                <div>
+
+                    <strong id="resultCount">
+                        0 Vehicles
+                    </strong>
+
+                    <span>
+                        matching your filters
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="clear-filters"
+                    id="clearFiltersButton"
+                >
+                    Clear Filters
+                </button>
+
+
+            </div>
+
+
+            <!-- VEHICLE GRID -->
+
+            <div
+                class="vehicle-grid"
+                id="vehicleGrid"
+            >
+
+
+                <div class="loading-state">
+
+                    <div class="loader"></div>
+
+                    <p>
+                        Loading vehicles...
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <span id="toastMessage"></span>
+
+</div>
+
+
+<script src="js/vehicle-data.js"></script>
+
+<script src="js/browse-vehicles.js"></script>
+
+
+</body>
+
+</html>

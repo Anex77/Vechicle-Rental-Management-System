@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rentals | MOTORA Vehicles</title>
+
+    <link rel="stylesheet" href="css/customer-sidebar.css">
+    <link rel="stylesheet" href="css/customer-dashboard.css">
+    <link rel="stylesheet" href="css/customer-rentals.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-box">M</div>
+                <div>
+                    <h2>MOTORA</h2>
+                    <span>Vehicle Rental</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-title">Main Menu</p>
+                <a href="customer-dashboard.html" class="nav-item"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a href="browse-vehicles.html" class="nav-item"><span class="nav-icon">▣</span>Browse Vehicles</a>
+                <a href="my-rentals.html" class="nav-item active"><span class="nav-icon">▤</span>My Rentals</a>
+                <a href="customer-payments.html" class="nav-item"><span class="nav-icon">₹</span>Payments</a>
+                <p class="nav-title nav-space">Account</p>
+                <a href="my-profile.html" class="nav-item"><span class="nav-icon">♙</span>My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" class="logout-btn" id="logoutButton"><span class="nav-icon">↪</span>Logout</button>
+                <div class="project-version">
+                    MOTORA VEHICLES<br>
+                    <span>Vehicle Rental Management System</span><br>
+                    <span>Version 1.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- =====================================================
+                 TOPBAR
+                 ===================================================== -->
+            <header class="topbar">
+                <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+                <div class="topbar-title"><span>Customer Portal</span></div>
+                <div class="customer-profile">
+                    <div class="avatar" id="customerAvatar">C</div>
+                    <div class="customer-summary">
+                        <strong id="topbarCustomerName">Customer</strong>
+                        <span>Customer</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content rentals-page">
+
+                <!-- =================================================
+                     PAGE HEADER
+                     ================================================= -->
+                <header class="rentals-hero">
+                    <div class="rentals-hero-content">
+                        <h1>My Rentals</h1>
+                        <p>View and manage your active and past rentals.</p>
+                    </div>
+                </header>
+
+                <!-- =================================================
+                     SUMMARY
+                     ================================================= -->
+                <div class="rental-summary-grid">
+                    <article class="rental-summary-card">
+                        <span>Total Rentals</span>
+                        <strong id="totalRentals">0</strong>
+                    </article>
+                    <article class="rental-summary-card">
+                        <span>Upcoming</span>
+                        <strong id="upcomingRentals">0</strong>
+                    </article>
+                    <article class="rental-summary-card">
+                        <span>Active</span>
+                        <strong id="activeRentals">0</strong>
+                    </article>
+                    <article class="rental-summary-card">
+                        <span>Completed</span>
+                        <strong id="completedRentals">0</strong>
+                    </article>
+                </div>
+
+                <!-- =================================================
+                     FILTERS
+                     ================================================= -->
+                <div class="filter-bar" role="group" aria-label="Filter rentals">
+                    <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All Rentals</button>
+                    <button type="button" class="filter-chip" data-filter="active" aria-pressed="false">Active</button>
+                    <button type="button" class="filter-chip" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+                    <button type="button" class="filter-chip" data-filter="completed" aria-pressed="false">Completed</button>
+                    <button type="button" class="filter-chip" data-filter="cancelled" aria-pressed="false">Cancelled</button>
+                </div>
+
+                <p class="rentals-alert" id="rentalsAlert" role="alert" hidden></p>
+
+                <!-- =================================================
+                     RENTAL CARDS
+                     ================================================= -->
+                <div id="rentalsGrid" class="rentals-grid">
+                    <div class="rentals-loading">
+                        <span class="loader" aria-hidden="true"></span>
+                        Loading your rentals…
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- =====================================================
+         RENTAL DETAILS MODAL
+         ===================================================== -->
+    <div class="modal-backdrop" id="detailsModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+
+            <button type="button" class="modal-close" id="closeDetails" aria-label="Close rental details">✕</button>
+
+            <header class="modal-header">
+                <div class="modal-image" id="modalImage"></div>
+                <div class="modal-heading">
+                    <p class="modal-eyebrow">Rental details</p>
+                    <h2 id="detailsTitle">Vehicle</h2>
+                    <span class="status-badge" id="modalStatus">Active</span>
+                </div>
+            </header>
+
+            <div class="modal-grid" id="modalGrid"></div>
+
+            <section class="modal-section">
+                <h3>Payment transactions</h3>
+                <div class="modal-payments" id="modalPayments"></div>
+            </section>
+
+            <section class="modal-section" id="modalRequestSection" hidden>
+                <h3>Requests</h3>
+                <p class="modal-request" id="modalRequest"></p>
+            </section>
+
+            <footer class="modal-actions">
+                <a class="btn outline" id="modalVehicleLink" href="browse-vehicles.html">View Vehicle</a>
+                <a class="btn primary" id="modalPayLink" href="customer-payments.html" hidden>Pay Remaining</a>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="js/customer-rentals.js"></script>
+</body>
+
+</html>

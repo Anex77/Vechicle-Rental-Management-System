@@ -1,0 +1,365 @@
+body {
+    background: #f3f0e7;
+    color: #202923;
+}
+
+.main-content {
+    width: calc(100% - 245px);
+    margin-left: 245px;
+    background: #f3f0e7;
+}
+
+.topbar {
+    height: 74px;
+    padding: 0 34px;
+    background: #fcfbf7;
+    border-bottom: 1px solid #dedcd1;
+}
+
+.topbar-title span,
+.customer-summary span {
+    color: #737c75;
+}
+
+.customer-summary strong {
+    color: #202923;
+}
+
+.avatar {
+    background: #244b3b;
+}
+
+.page-content {
+    max-width: 1440px;
+    padding: 26px 36px 48px;
+}
+
+.back-link {
+    margin-bottom: 18px;
+    color: #244b3b;
+    font-size: 12px;
+}
+
+.back-link:hover {
+    color: #103d2c;
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.9fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.vehicle-overview {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.vehicle-hero {
+    height: 300px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(210px, 0.75fr);
+    gap: 20px;
+    padding: 14px;
+    border: 1px solid #dedcd1;
+    border-radius: 16px;
+    background: #fcfbf7;
+    box-shadow: 0 10px 24px rgba(22, 53, 40, 0.04);
+}
+
+.large-image-wrapper {
+    height: 270px;
+    border-radius: 12px;
+    background: #dce5d8;
+}
+
+.vehicle-image-placeholder {
+    color: #737c75;
+    font-size: 12px;
+}
+
+.vehicle-image-placeholder img {
+    object-fit: cover;
+}
+
+.vehicle-image-fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f0e7, #dce5d8);
+    color: #737c75;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.availability-badge {
+    border: 1px solid #dedcd1;
+    background: #fcfbf7;
+    color: #25845b;
+    font-size: 10px;
+}
+
+.vehicle-summary {
+    padding: 8px 14px;
+}
+
+.vehicle-brand {
+    color: #737c75;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.vehicle-summary h1 {
+    color: #163528;
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+.vehicle-type {
+    color: #737c75;
+}
+
+.daily-rate strong {
+    color: #163528;
+}
+
+.daily-rate span {
+    color: #737c75;
+}
+
+.availability-text {
+    color: #25845b;
+}
+
+.information-panel {
+    padding: 22px;
+    border: 1px solid #dedcd1;
+    border-radius: 16px;
+    background: #fcfbf7;
+}
+
+.compact-section + .compact-section {
+    border-color: #eeece4;
+}
+
+.compact-heading h2 {
+    color: #163528;
+}
+
+.info-card,
+.spec-card {
+    border-color: #dedcd1;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.info-card span,
+.spec-card small {
+    color: #737c75;
+}
+
+.info-card strong,
+.spec-card strong {
+    color: #202923;
+}
+
+.spec-card > span {
+    color: #244b3b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.booking-card {
+    position: sticky;
+    top: 94px;
+    min-height: 0;
+    padding: 26px;
+    border-radius: 16px;
+    background: #163528;
+    box-shadow: 0 16px 34px rgba(16, 61, 44, 0.14);
+}
+
+.booking-heading {
+    margin-bottom: 20px;
+}
+
+.booking-heading .eyebrow {
+    color: #a8b9a0;
+}
+
+.booking-heading h2 {
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.booking-heading p:last-child {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 12px;
+}
+
+.date-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.date-field label {
+    color: #dce5d8;
+    font-size: 11px;
+}
+
+.date-field input {
+    height: 46px;
+    border: 1px solid #dedcd1;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.date-field input:focus {
+    outline: 3px solid rgba(168, 185, 160, 0.38);
+    border-color: #a8b9a0;
+}
+
+.cost-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cost-summary span {
+    color: #dce5d8;
+    font-size: 10px;
+}
+
+.cost-summary strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.cost-summary .total-cost {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: left;
+}
+
+.total-cost strong {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.continue-button {
+    height: 48px;
+    border-radius: 9px;
+    background: #a8b9a0;
+    color: #103d2c;
+    font-size: 13px;
+    transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.continue-button:hover {
+    transform: translateY(-1px);
+    background: #dce5d8;
+}
+
+.continue-button:disabled {
+    transform: none;
+    opacity: 0.6;
+}
+
+.booking-message {
+    min-height: 20px;
+    color: #f2c7bd;
+    font-size: 11px;
+}
+
+.booking-message.success {
+    color: #dce5d8;
+}
+
+.booking-message.error {
+    color: #f2c7bd;
+}
+
+.info-card {
+    min-height: 68px;
+}
+
+@media (max-width: 1150px) {
+    .details-layout {
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
+    }
+
+    .vehicle-hero {
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .large-image-wrapper {
+        height: 280px;
+    }
+
+    .vehicle-summary {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .page-content {
+        padding: 24px 20px 40px;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-card {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-content {
+        padding: 20px 14px 32px;
+    }
+
+    .large-image-wrapper {
+        height: 220px;
+    }
+
+    .information-panel,
+    .booking-card {
+        padding: 18px;
+    }
+
+    .information-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .continue-button {
+        transition: none;
+    }
+
+    .continue-button:hover {
+        transform: none;
+    }
+}
